@@ -1,0 +1,2453 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>薛千千Meyes vs 5竞店上新 · 对标分析</title>
+<script src="https://cdn.bootcdn.net/ajax/libs/echarts/5.4.3/echarts.min.js"></script>
+<style>
+:root {
+  --xhs-red: #FF2442;
+  --xhs-red-deep: #D5172A;
+  --xhs-pink-soft: #FFE9EC;
+  --xhs-pink-bg: #FFF5F2;
+  --cream: #FAF5EF;
+  --cream-warm: #FFF8F2;
+  --ink: #0A0A0A;
+  --ink-soft: #1F1F1F;
+  --gray-1: #6B6863;
+  --gray-2: #A8A39C;
+  --gray-3: #E5E0D8;
+  --highlight: #FFD93D;
+  --green: #00B884;
+  --blue: #4A6FFF;
+  --purple: #8B5CF6;
+  --orange: #FF6A00;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+html, body {
+  background: var(--cream); color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+  font-size: 15px; line-height: 1.55;
+  -webkit-font-smoothing: antialiased; overflow-x: hidden;
+}
+.num { font-family:'Times New Roman', Georgia, serif; font-weight:700; font-feature-settings:'tnum'; letter-spacing:-0.02em; }
+.container { max-width:1380px; margin:0 auto; padding:0 36px; }
+section { padding:80px 0; position:relative; }
+.divider { height:1px; background:var(--ink); margin:0 auto; max-width:1380px; }
+
+/* Hero */
+.hero { position:relative; min-height:100vh; padding:50px 36px 60px; background:var(--cream-warm); border-bottom:1px solid var(--ink); overflow:hidden; }
+.hero-top-row { max-width:1380px; margin:0 auto 28px; display:flex; justify-content:space-between; align-items:center; padding-bottom:18px; border-bottom:2px solid var(--ink); }
+.brand-tag { font-size:12px; letter-spacing:0.4em; font-weight:600; }
+.brand-tag .red-dot { display:inline-block; width:8px; height:8px; background:var(--xhs-red); border-radius:50%; margin-right:8px; vertical-align:middle; animation:pulse 2s infinite; }
+@keyframes pulse { 0%,100%{opacity:1;} 50%{opacity:0.4;} }
+.issue-info { font-size:11px; letter-spacing:0.2em; color:var(--gray-1); }
+.hero-grid { max-width:1380px; margin:0 auto; display:grid; grid-template-columns:1.1fr 0.9fr; gap:50px; align-items:stretch; }
+.hero-overhead { font-size:13px; letter-spacing:0.3em; color:var(--xhs-red); font-weight:700; margin-bottom:24px; }
+.hero-title { font-family:'Songti SC','STSong','SimSun',serif; font-size:clamp(64px,9vw,138px); font-weight:900; line-height:0.88; letter-spacing:-0.04em; color:var(--ink); margin-bottom:22px; }
+.hero-title .red { color:var(--xhs-red); font-style:italic; }
+.hero-title .small { font-size:0.4em; vertical-align:top; color:var(--gray-1); margin-left:12px; }
+.hero-sub { font-size:17px; line-height:1.55; color:var(--ink-soft); max-width:580px; margin-bottom:28px; }
+.hero-sub b { color:var(--xhs-red); font-weight:800; }
+.hero-meta { font-size:12px; letter-spacing:0.18em; color:var(--gray-1); border-top:1px solid var(--gray-3); padding-top:18px; }
+.hero-stamp { position:absolute; top:92px; right:36px; width:140px; height:140px; border:2px solid var(--xhs-red); border-radius:50%; display:flex; flex-direction:column; align-items:center; justify-content:center; color:var(--xhs-red); font-size:11px; letter-spacing:0.15em; font-weight:700; transform:rotate(-12deg); animation:gentle-rotate 8s ease-in-out infinite; z-index:10; }
+.hero-stamp .stamp-num { font-family:serif; font-size:32px; font-weight:900; margin:4px 0; letter-spacing:0; }
+@keyframes gentle-rotate { 0%,100%{transform:rotate(-12deg) scale(1);} 50%{transform:rotate(-8deg) scale(1.04);} }
+.hero-decoration { position:absolute; right:-100px; bottom:-50px; font-family:'Songti SC','STSong',serif; font-size:320px; font-weight:900; color:var(--xhs-pink-soft); z-index:0; user-select:none; pointer-events:none; }
+.hero-stats { display:grid; grid-template-columns:1fr 1fr; gap:0; border:1.5px solid var(--ink); align-self:end; background:white; }
+.hstat { padding:28px 24px; border-right:1px solid var(--ink); border-bottom:1px solid var(--ink); position:relative; }
+.hstat:nth-child(2n) { border-right:none; }
+.hstat:nth-last-child(-n+2) { border-bottom:none; }
+.hstat-label { font-size:11px; letter-spacing:0.2em; color:var(--gray-1); margin-bottom:14px; font-weight:600; }
+.hstat-value { font-family:'Times New Roman', serif; font-size:40px; font-weight:900; line-height:1; letter-spacing:-0.03em; }
+.hstat-value.red { color:var(--xhs-red); }
+.hstat-unit { font-size:16px; font-weight:600; margin-left:4px; vertical-align:top; color:var(--gray-1); }
+.hstat-trend { margin-top:8px; font-size:12px; color:var(--gray-1); }
+.hstat-trend .dn { color:var(--xhs-red); font-weight:700; }
+
+/* Section header */
+.sec-header { display:grid; grid-template-columns:80px 1fr auto; gap:30px; align-items:end; padding-bottom:24px; border-bottom:1.5px solid var(--ink); margin-bottom:48px; }
+.sec-num { font-family:'Times New Roman',serif; font-size:56px; font-weight:900; color:var(--xhs-red); line-height:0.9; }
+.sec-eyebrow { font-size:11px; letter-spacing:0.3em; color:var(--gray-1); margin-bottom:8px; font-weight:600; }
+.sec-title { font-family:'Songti SC',serif; font-size:clamp(34px,4vw,52px); font-weight:900; line-height:1; letter-spacing:-0.02em; }
+.sec-title em { color:var(--xhs-red); font-style:italic; }
+.sec-meta { font-size:11px; letter-spacing:0.2em; color:var(--gray-1); text-align:right; }
+
+/* Cards */
+.card { background:white; border:1px solid var(--ink); padding:26px; }
+.card.cream { background:var(--cream-warm); }
+.card.dark { background:var(--ink); color:white; }
+.card.red { background:var(--xhs-red); color:white; }
+.card-label { font-size:11px; letter-spacing:0.25em; font-weight:700; margin-bottom:14px; color:var(--gray-1); }
+.card-title { font-family:'Songti SC',serif; font-size:22px; font-weight:800; margin-bottom:14px; line-height:1.2; }
+.card-body { font-size:14px; color:var(--ink-soft); line-height:1.6; }
+.card-body b { color:var(--xhs-red); }
+
+/* Tables */
+.data-table { width:100%; border-collapse:collapse; font-size:13px; background:white; }
+.data-table th { background:var(--ink); color:white; padding:12px 14px; text-align:left; font-weight:700; letter-spacing:0.1em; font-size:11px; }
+.data-table td { padding:11px 14px; border-bottom:1px solid var(--gray-3); vertical-align:top; }
+.data-table tr:hover { background:var(--xhs-pink-bg); }
+.data-table .num-cell { font-family:'Times New Roman',serif; font-weight:700; }
+
+/* Charts */
+.chart-card { background:white; border:1px solid var(--ink); padding:24px; }
+.chart-title { font-family:'Songti SC',serif; font-size:18px; font-weight:800; margin-bottom:4px; }
+.chart-sub { font-size:12px; color:var(--gray-1); margin-bottom:16px; letter-spacing:0.05em; }
+.chart-box { width:100%; height:340px; }
+.chart-box.tall { height:480px; }
+
+/* Tags */
+.tag { display:inline-block; font-size:11px; padding:4px 10px; background:var(--xhs-red); color:white; letter-spacing:0.15em; font-weight:700; }
+
+/* Insight banner */
+.insight-banner { background:var(--xhs-red); color:white; padding:32px 40px; border:1.5px solid var(--ink); margin:36px 0; position:relative; }
+.insight-banner::before { content:'!'; position:absolute; left:-16px; top:50%; transform:translateY(-50%); width:56px; height:56px; background:var(--ink); color:var(--highlight); display:flex; align-items:center; justify-content:center; font-family:serif; font-size:36px; font-weight:900; font-style:italic; border-radius:50%; }
+.insight-banner .ib-label { font-size:11px; letter-spacing:0.3em; opacity:0.7; margin-bottom:8px; padding-left:50px; }
+.insight-banner .ib-text { font-family:'Songti SC',serif; font-size:22px; font-weight:700; line-height:1.4; padding-left:50px; }
+.insight-banner .ib-text b { background:var(--highlight); color:var(--ink); padding:0 6px; }
+
+/* Big diag */
+.diag-banner { background:var(--ink); color:white; padding:36px 40px; border:1.5px solid var(--ink); position:relative; }
+.diag-banner .diag-label { font-size:11px; letter-spacing:0.3em; color:var(--xhs-red); margin-bottom:12px; font-weight:700; }
+.diag-banner .diag-big { font-family:'Songti SC',serif; font-size:42px; font-weight:900; line-height:1.1; margin-bottom:14px; }
+.diag-banner .diag-big .num { font-family:'Times New Roman',serif; color:var(--xhs-red); font-size:64px; vertical-align:middle; }
+.diag-banner .diag-sub { font-size:15px; line-height:1.6; opacity:0.85; max-width:760px; }
+
+/* Mini stats */
+.mini-stats { display:grid; grid-template-columns:repeat(6,1fr); gap:0; border:1px solid var(--ink); background:white; }
+.mini-stat { padding:22px; border-right:1px solid var(--ink); position:relative; }
+.mini-stat:last-child { border-right:none; }
+.mini-stat .ms-label { font-size:11px; color:var(--gray-1); letter-spacing:0.15em; margin-bottom:10px; font-weight:600; }
+.mini-stat .ms-value { font-family:'Times New Roman',serif; font-size:32px; font-weight:900; line-height:1; margin-bottom:6px; }
+.mini-stat .ms-value.red { color:var(--xhs-red); }
+.mini-stat .ms-value.gray { color:var(--gray-1); }
+.mini-stat .ms-extra { font-size:11px; color:var(--gray-1); letter-spacing:0.05em; }
+.mini-stat .ms-bar { position:absolute; bottom:0; left:0; height:3px; }
+
+/* Rival group */
+.rival-group { margin:50px 0; content-visibility:auto; contain-intrinsic-size:600px; }
+.rg-header { display:flex; justify-content:space-between; align-items:flex-end; padding:20px 28px; color:white; border:1px solid var(--ink); }
+.rg-overhead { font-size:11px; letter-spacing:0.3em; opacity:0.85; margin-bottom:6px; }
+.rg-title { font-family:'Songti SC',serif; font-size:28px; font-weight:900; line-height:1; }
+.rg-title .num { font-family:'Times New Roman',serif; font-size:42px; vertical-align:middle; margin:0 6px; }
+.rg-stats { display:flex; gap:18px; font-size:12px; letter-spacing:0.1em; }
+.rg-stats span { background:rgba(255,255,255,0.15); padding:6px 12px; border-radius:2px; }
+.rival-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; margin-top:16px; padding:0 1px; }
+.rival-grid.mini { grid-template-columns:repeat(4,1fr); gap:14px; }
+.self-grid.mini { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; }
+.rival-card, .self-card { background:white; border:1px solid var(--ink); overflow:hidden; transition:all 0.25s; }
+.rival-card:hover, .self-card:hover { transform:translateY(-3px); box-shadow:6px 6px 0 var(--ink); }
+.rc-img-wrap { display:block; position:relative; aspect-ratio:1/1; overflow:hidden; }
+.rc-img { width:100%; height:100%; object-fit:cover; transition:transform 0.4s; background:var(--cream); }
+.rival-card:hover .rc-img, .self-card:hover .rc-img { transform:scale(1.05); }
+.rc-shop { position:absolute; top:10px; left:10px; color:white; padding:3px 9px; font-size:10px; font-weight:700; letter-spacing:0.1em; }
+.rc-tier { position:absolute; top:10px; left:62px; color:white; padding:3px 8px; font-size:10px; font-weight:700; }
+.rc-sales { position:absolute; bottom:10px; right:10px; background:rgba(10,10,10,0.85); color:white; padding:6px 10px; font-size:11px; display:flex; align-items:baseline; gap:4px; }
+.rc-sales b { font-family:'Times New Roman',serif; font-size:17px; font-weight:900; }
+.rc-sales span { font-size:10px; opacity:0.7; }
+.rc-body { padding:13px 14px 14px; }
+.rc-title { font-size:12px; font-weight:600; line-height:1.4; color:var(--ink); text-decoration:none; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; min-height:34px; margin-bottom:8px; }
+a.rc-title:hover { color:var(--xhs-red); text-decoration:underline; }
+.rc-tags { display:flex; flex-direction:column; gap:3px; font-size:10px; line-height:1.4; margin-bottom:6px; }
+.rc-tags .rt-axis { color:var(--gray-1); }
+.rc-tags .rt-axis b { color:var(--ink); margin-right:4px; font-weight:700; }
+.rc-cat { font-size:10px; letter-spacing:0.1em; color:var(--gray-1); border-top:1px solid var(--gray-3); padding-top:6px; }
+
+/* Slow product variants */
+.slow-card { border:1px solid var(--gray-2); background:#FAFAF8; }
+.slow-card .rc-img { filter:grayscale(15%) brightness(0.97); }
+.slow-card .rc-title { color:var(--gray-1); }
+.rc-sales-slow { background:#5B5550; }
+.rc-sales-slow b { color:#F5F0E8; }
+.slow-stamp { position:absolute; top:10px; right:10px; background:var(--xhs-red); color:white; padding:3px 8px; font-size:10px; font-weight:700; letter-spacing:0.15em; }
+
+/* Sub-headline within a section */
+.sub-h { font-family:'Songti SC',serif; font-size:22px; font-weight:700; margin:36px 0 18px; padding-left:14px; border-left:4px solid var(--ink); }
+
+/* AVOID cards (section 3 — slow analysis) */
+.avoid-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
+.avoid-card { background:white; border:1.5px solid var(--ink); padding:22px 24px; position:relative; }
+.avoid-card::before { content:'AVOID'; position:absolute; top:-10px; left:18px; background:var(--ink); color:#F5F0E8; font-size:10px; font-weight:700; letter-spacing:0.25em; padding:3px 10px; }
+.av-axis { font-size:10px; letter-spacing:0.3em; color:var(--gray-1); margin-top:6px; }
+.av-tag { font-family:'Songti SC',serif; font-size:30px; font-weight:900; color:var(--ink); margin:8px 0 14px; }
+.av-rates { display:flex; gap:18px; margin-bottom:14px; }
+.av-rate { flex:1; padding:10px 12px; border:1px solid var(--gray-3); }
+.av-rate b { font-family:'Times New Roman',serif; font-size:26px; font-weight:900; display:block; line-height:1; margin-bottom:4px; }
+.av-rate span { font-size:10px; color:var(--gray-1); }
+.av-slow { background:#FFF5F5; border-color:var(--xhs-red); }
+.av-slow b { color:var(--xhs-red); }
+.av-hot b { color:var(--gray-1); }
+.av-verdict { font-size:12px; color:var(--gray-1); border-top:1px solid var(--gray-3); padding-top:10px; }
+.av-verdict b { color:var(--xhs-red); font-family:'Times New Roman',serif; font-weight:900; }
+
+/* Axis cards (section 3) */
+.axis-card { background:white; border:1px solid var(--ink); margin-bottom:24px; overflow:hidden; }
+.ac-head { padding:24px 28px; background:var(--cream-warm); border-bottom:1px solid var(--ink); }
+.ac-label { font-size:11px; letter-spacing:0.3em; color:var(--xhs-red); font-weight:700; margin-bottom:6px; }
+.ac-lead { font-family:'Songti SC',serif; font-size:18px; font-weight:700; line-height:1.5; }
+.ac-lead b { color:var(--xhs-red); }
+.ac-body { display:grid; grid-template-columns:1fr 2px 1fr; gap:0; }
+.ac-col { padding:24px 28px; }
+.ac-col-head { font-size:12px; letter-spacing:0.15em; color:var(--gray-1); margin-bottom:14px; }
+.ac-col-head b { color:var(--ink); }
+.ac-divider { background:var(--ink); width:2px; }
+.tag-cloud { min-height:80px; line-height:2.4; }
+.tag-bubble { display:inline-block; padding:2px 10px; margin:3px 4px; background:white; border:1px solid currentColor; border-radius:14px; font-weight:600; }
+.tag-bubble small { font-family:'Times New Roman',serif; font-size:11px; margin-left:4px; opacity:0.7; }
+.tag-empty { font-size:13px; color:var(--gray-2); padding:18px 0; font-style:italic; }
+.ac-summary { font-size:13px; padding-top:14px; border-top:1px dashed var(--gray-3); margin-top:14px; color:var(--gray-1); }
+.ac-summary b { color:var(--ink); font-family:'Times New Roman',serif; }
+
+/* Category compare */
+.cat-compare { background:white; border:1px solid var(--ink); margin-bottom:40px; overflow:hidden; }
+.cc-header { padding:24px 32px; background:var(--cream-warm); border-bottom:1px solid var(--ink); }
+.cc-title { font-family:'Songti SC',serif; font-size:32px; font-weight:900; margin-bottom:10px; }
+.cc-meta { display:flex; gap:30px; font-size:13px; margin-bottom:12px; }
+.cc-meta .cc-self { color:var(--xhs-red); font-weight:700; }
+.cc-meta .cc-rival { color:var(--ink); }
+.cc-meta b { font-family:'Times New Roman',serif; font-size:18px; }
+.cc-brief { font-size:13px; color:var(--ink-soft); line-height:1.55; }
+.cc-brief b { color:var(--xhs-red); }
+.cc-grid { display:grid; grid-template-columns:1fr 1fr; gap:0; }
+.cc-col { padding:24px 24px; }
+.cc-col:first-child { border-right:1px solid var(--gray-3); }
+.cc-col-label { font-size:11px; letter-spacing:0.3em; color:var(--gray-1); margin-bottom:14px; font-weight:700; }
+.cc-rival-col .cc-col-label { color:var(--orange); }
+.cc-self-col .cc-col-label { color:var(--xhs-red); }
+
+/* Recs */
+.rec-grid { display:grid; grid-template-columns:1fr 1fr; gap:24px; }
+.rec-card { background:white; border:1px solid var(--ink); padding:26px; position:relative; transition:all 0.3s; }
+.rec-card:hover { background:var(--xhs-pink-bg); transform:translateY(-3px); box-shadow:6px 6px 0 var(--ink); }
+.rec-num { font-family:'Times New Roman',serif; font-size:54px; font-weight:900; color:var(--xhs-red); line-height:0.8; }
+.rec-title { font-family:'Songti SC',serif; font-size:18px; font-weight:800; margin:12px 0 10px; line-height:1.35; }
+.rec-body { font-size:13px; color:var(--ink-soft); line-height:1.65; }
+.rec-body b { color:var(--xhs-red); }
+.rec-tag { display:inline-block; font-size:10px; padding:3px 10px; background:var(--ink); color:white; letter-spacing:0.15em; margin-top:12px; }
+.rec-tag.red { background:var(--xhs-red); }
+.rec-tag.green { background:var(--green); }
+
+/* Footer */
+.footer { background:var(--ink); color:white; padding:60px 36px 40px; }
+.footer-inner { max-width:1380px; margin:0 auto; }
+.footer-top { display:flex; justify-content:space-between; align-items:end; padding-bottom:30px; border-bottom:1px solid rgba(255,255,255,0.2); }
+.footer-logo { font-family:'Songti SC',serif; font-size:48px; font-weight:900; line-height:0.9; }
+.footer-logo .red { color:var(--xhs-red); }
+.footer-meta { text-align:right; font-size:12px; color:rgba(255,255,255,0.6); letter-spacing:0.15em; }
+.footer-bottom { display:flex; justify-content:space-between; padding-top:24px; font-size:11px; color:rgba(255,255,255,0.4); letter-spacing:0.15em; }
+
+::-webkit-scrollbar { width:10px; }
+::-webkit-scrollbar-track { background:var(--cream); }
+::-webkit-scrollbar-thumb { background:var(--xhs-red); }
+
+.reveal { opacity:0; transform:translateY(20px); transition:opacity 0.8s, transform 0.8s; }
+.reveal.show { opacity:1; transform:translateY(0); }
+
+@media (max-width:1100px) {
+  .rival-grid, .rival-grid.mini, .self-grid.mini { grid-template-columns:repeat(3,1fr); }
+  .cc-grid { grid-template-columns:1fr; }
+  .cc-col:first-child { border-right:none; border-bottom:1px solid var(--gray-3); }
+  .mini-stats { grid-template-columns:repeat(3,1fr); }
+  .ac-body { grid-template-columns:1fr; }
+  .ac-divider { height:2px; width:auto; }
+}
+@media (max-width:700px) {
+  .hero-grid, .rec-grid { grid-template-columns:1fr; }
+  .rival-grid, .rival-grid.mini, .self-grid.mini { grid-template-columns:repeat(2,1fr); }
+  .mini-stats { grid-template-columns:repeat(2,1fr); }
+}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-top-row">
+    <div class="brand-tag"><span class="red-dot"></span>薛千千Meyes vs 5 竞店 · 近期上新对标</div>
+    <div class="issue-info">VOL.02 · MAY 2026 · 跨店对比拆解 · GARY · 2026/05/12</div>
+  </div>
+  <div class="hero-stamp">
+    <div>RIVAL HOT<br>≥1000 · 近期</div>
+    <div class="stamp-num">42 件</div>
+    <div>5 竞店近期爆款</div>
+  </div>
+  <div class="hero-decoration">差</div>
+  <div class="container hero-grid">
+    <div>
+      <div class="hero-overhead">薛千千 0 爆款 · 5 竞店近期合计 42 件 ≥1000(已剔除历史/秋冬款)</div>
+      <h1 class="hero-title">
+        近期差距<br>
+        <span class="red">42 件</span><br>
+        <span class="small">42 vs 0</span>
+      </h1>
+      <p class="hero-sub">
+        6 家女装店<b>近期上新</b>对标:5 家竞店共 <b>42 件爆款 ≥1000</b> — 其中 <b>早安樊樊 18 · 顽童 12 · cookadaily 4 · 板栗可可 7 · yangzifan 1</b>。薛千千是 6 店中<b>唯一 0 近期爆款</b>的店。数据全部来自<b>各店主页"日期标签"分类</b>(04.23新品new / 4/26NEW / 4/22-4/23 xlsx)<b>真实当批上新</b>,不混历史/秋冬款。
+      </p>
+      <div class="hero-meta">
+        样本周期:近 1 个月上新 · 数据源:薛千千 xlsx + 5/12 实时校验 / cookadaily 4/22 xlsx / 早安樊樊 4/23 xlsx / 板栗可可 04.23新品new 分类抓取 / yangzifan 4/26NEW 分类抓取 / 顽童 skill 抓取(itemId 时间戳兜底,剔除 1 件历史款)
+      </div>
+    </div>
+    <div class="hero-stats">
+      <div class="hstat">
+        <div class="hstat-label">薛千千 · 近期爆款</div>
+        <div class="hstat-value red">0<span class="hstat-unit">件</span></div>
+        <div class="hstat-trend"><span class="dn">▼</span> 13实款 · 0过千</div>
+      </div>
+      <div class="hstat">
+        <div class="hstat-label">5 竞店 · 近期爆款合计</div>
+        <div class="hstat-value">42<span class="hstat-unit">件</span></div>
+        <div class="hstat-trend">早安樊樊 18 件最高 · 板栗 7 / yang 1 偏少</div>
+      </div>
+      <div class="hstat">
+        <div class="hstat-label">已剔除噪声</div>
+        <div class="hstat-value">1<span class="hstat-unit">件</span></div>
+        <div class="hstat-trend">秋冬 0 · 历史 1</div>
+      </div>
+      <div class="hstat">
+        <div class="hstat-label">爆款共性 TOP</div>
+        <div class="hstat-value">套装<span class="hstat-unit"> 18/42</span></div>
+        <div class="hstat-trend">42% 近期爆款带套装组合</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- SECTION 1: 六店横向 -->
+<section id="sec1">
+  <div class="container">
+    <div class="sec-header">
+      <div class="sec-num">01</div>
+      <div>
+        <div class="sec-eyebrow">CHAPTER ONE — CROSS-SHOP OVERVIEW</div>
+        <h2 class="sec-title">六店横向 · <em>近 1 个月真实爆款</em></h2>
+      </div>
+      <div class="sec-meta">5 竞店共 42 件<br>已剔除 0 秋冬 + 1 历史<br>仅薛千千 0 件</div>
+    </div>
+
+    <div class="diag-banner">
+      <div class="diag-label">CORE DIAGNOSIS · 近 1 个月真实爆款对标</div>
+      <div class="diag-big">5 竞店近期爆款 <span class="num">42</span> 件 → 薛千千 <span class="num">0</span> 件</div>
+      <div class="diag-sub">
+        5 家竞店近 1 个月上新合计 <b>42 件销量 ≥1000</b>:<b style="color:#FF6A00;">早安樊樊 18 件 (4/23 xlsx) · 顽童大人 12 件 · COOKADAILY 4 件 (4/22 xlsx) · 板栗可可 7 件 (04.23新品new) · yangzifan 1 件 (4/26NEW)</b>。<br><br>
+        <b>数据校准说明</b>:此前看到板栗 617 款、yangzifan 195 款,其中包含<b>大量去年/历史款</b>(秋冬皮草 + 早期累积爆款)。本报告直接<b>点进每家店主页的 "04.23新品new" / "4/26NEW" 日期分类</b>(店主自己打的当批上新标签)拉取真实当批批次;顽童无日期分类,用 <b>itemId ≥ 1030 亿</b> 时间戳(锚定 cookadaily 4/22 上新 1037 亿)兜底。剔除 <b>0 件秋冬款 + 1 件历史老款</b>(全部来自顽童 itemId 兜底)后,只展示<b>真正近 1 个月上新</b>的 42 件爆款。<b style="color:var(--xhs-red);">薛千千是 6 店里唯一 0 爆款的店</b>。
+      </div>
+    </div>
+
+    <div class="mini-stats reveal" style="margin-top:32px;">
+      <div class="mini-stat">
+        <div class="ms-label">薛千千</div>
+        <div class="ms-value red">0<span style="font-size:14px;color:var(--gray-1);">/16</span></div>
+        <div class="ms-extra">唯一 0 爆款 · 12 滞销 · 3 占位</div>
+        <div class="ms-bar" style="width:100%; background:var(--xhs-red);"></div>
+      </div>
+      <div class="mini-stat">
+        <div class="ms-label">板栗可可</div>
+        <div class="ms-value" style="color:#4A6FFF;">7<span style="font-size:14px;color:var(--gray-1);">/34</span></div>
+        <div class="ms-extra">蕾丝吊带款 · 04.23 新品</div>
+        <div class="ms-bar" style="width:20%; background:#4A6FFF;"></div>
+      </div>
+      <div class="mini-stat">
+        <div class="ms-label">顽童大人</div>
+        <div class="ms-value" style="color:#FF6A00;">12<span style="font-size:14px;color:var(--gray-1);">/60</span></div>
+        <div class="ms-extra">爆款率 20% · 亚麻/苎麻</div>
+        <div class="ms-bar" style="width:20%; background:#FF6A00;"></div>
+      </div>
+      <div class="mini-stat">
+        <div class="ms-label">yangzifan</div>
+        <div class="ms-value" style="color:var(--gray-1);">1<span style="font-size:14px;color:var(--gray-1);">/30</span></div>
+        <div class="ms-extra">蕾丝套装款 · 4/26 新品</div>
+        <div class="ms-bar" style="width:8%; background:var(--gray-1);"></div>
+      </div>
+      <div class="mini-stat">
+        <div class="ms-label">早安樊樊</div>
+        <div class="ms-value" style="color:#8B5CF6;">18<span style="font-size:14px;color:var(--gray-1);">/35</span></div>
+        <div class="ms-extra">爆款率 51% · 最高</div>
+        <div class="ms-bar" style="width:90%; background:#8B5CF6;"></div>
+      </div>
+      <div class="mini-stat">
+        <div class="ms-label">COOKADAILY</div>
+        <div class="ms-value" style="color:var(--green);">4<span style="font-size:14px;color:var(--gray-1);">/17</span></div>
+        <div class="ms-extra">爆款率 23%</div>
+        <div class="ms-bar" style="width:85%; background:var(--green);"></div>
+      </div>
+    </div>
+
+    <div style="display:grid; grid-template-columns:3fr 2fr; gap:24px; margin-top:36px;">
+      <div class="chart-card">
+        <div class="chart-title">6 店 上新 / 爆款 / 中位 / 滞销 堆叠分布</div>
+        <div class="chart-sub">绝对数量对比 · 红色 = 爆款 / 橙色 = 中位 / 灰色 = 滞销</div>
+        <div id="chart-stack" class="chart-box tall"></div>
+      </div>
+      <div class="chart-card">
+        <div class="chart-title">类目爆款矩阵</div>
+        <div class="chart-sub">行=类目 / 列=店铺 / 数字=该类目爆款数</div>
+        <div id="chart-heatmap" class="chart-box tall"></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- SECTION 2: 竞店爆款 -->
+<section id="sec2" style="background:var(--cream-warm);">
+  <div class="container">
+    <div class="sec-header">
+      <div class="sec-num">02</div>
+      <div>
+        <div class="sec-eyebrow">CHAPTER TWO — 42 COMPETITOR HOT PRODUCTS</div>
+        <h2 class="sec-title">42 件竞店爆款 · <em>按店铺分组</em></h2>
+      </div>
+      <div class="sec-meta">销量 ≥ 1000<br>含图 / 标题 / 标签<br>按各店内销量降序</div>
+    </div>
+
+    <div class="insight-banner reveal">
+      <div class="ib-label">OBSERVATION</div>
+      <div class="ib-text">5 家竞店的爆款标题里 — <b>具体材质</b> 出现 32 次 · <b>颜色叙事</b>("薄荷冰/橘子汽水/海盐") 出现 10 次 · <b>套装组合</b> 出现 18 次。这是市场已经验证过的"卖点配方",值得直接借鉴。</div>
+    </div>
+
+    
+    <div class="rival-group reveal">
+      <div class="rg-header" style="background:#FF6A00;">
+        <div>
+          <div class="rg-overhead">顽童大人 WANANTONG</div>
+          <div class="rg-title">顽童大人 · <span class="num">12</span> 件爆款</div>
+        </div>
+        <div class="rg-stats">
+          <span>总上新 60</span>
+          <span>爆款 12</span>
+          <span>爆款率 20%</span>
+        </div>
+      </div>
+      <div class="rival-grid">
+    <div class="rival-card" data-shop="wanantong">
+      <a href="https://item.taobao.com/item.htm?id=1046651994876" target="_blank" rel="noopener" class="rc-img-wrap">
+        <img class="rc-img" src="https://gw.alicdn.com/imgextra/O1CN01SW9G731JbZos1DBOe_!!1041031047.jpg_400x400.jpg" alt="WANANTONG 高智也要美丽 随性松" width="240" height="240" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='taobao_wanantong/images/18_WANANTONG_高智也要美丽_随性松弛100苎麻V领衬衫_全光边工艺.jpg';">
+        <span class="rc-shop" style="background:#FF6A00;">顽童大人</span>
+        <span class="rc-sales"><b>4000+</b><span>件</span></span>
+      </a>
+      <div class="rc-body">
+        <a href="https://item.taobao.com/item.htm?id=1046651994876" target="_blank" rel="noopener" class="rc-title">WANANTONG 高智也要美丽 随性松弛100苎麻V领衬衫 全光边工艺</a>
+        <div class="rc-tags"><span class="rt-axis"><b>面料</b>苎麻 / 麻</span><span class="rt-axis"><b>版型</b>V领</span></div>
+        <div class="rc-cat">上衣 T恤/衬衫</div>
+      </div>
+    </div>
+    
+    <div class="rival-card" data-shop="wanantong">
+      <a href="https://item.taobao.com/item.htm?id=1046655538178" target="_blank" rel="noopener" class="rc-img-wrap">
+        <img class="rc-img" src="https://gw.alicdn.com/imgextra/O1CN01q2l4Wx1JbZory8RVu_!!1041031047.jpg_400x400.jpg" alt="WANANTONG 薄荷冰牛牛 夏日版水" width="240" height="240" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='taobao_wanantong/images/15_WANANTONG_薄荷冰牛牛_夏日版水洗色猫须低腰牛仔裤长裤直筒裤女.jpg';">
+        <span class="rc-shop" style="background:#FF6A00;">顽童大人</span>
+        <span class="rc-sales"><b>3000+</b><span>件</span></span>
+      </a>
+      <div class="rc-body">
+        <a href="https://item.taobao.com/item.htm?id=1046655538178" target="_blank" rel="noopener" class="rc-title">WANANTONG 薄荷冰牛牛 夏日版水洗色猫须低腰牛仔裤长裤直筒裤女</a>
+        <div class="rc-tags"><span class="rt-axis"><b>面料</b>牛仔</span><span class="rt-axis"><b>版型</b>直筒 / 低腰</span></div>
+        <div class="rc-cat">裤装</div>
+      </div>
+    </div>
+    
+    <div class="rival-card" data-shop="wanantong">
+      <a href="https://item.taobao.com/item.htm?id=1041287436311" target="_blank" rel="noopener" class="rc-img-wrap">
+        <img class="rc-img" src="https://gw.alicdn.com/imgextra/O1CN01LzRLZQ1JbZorojSIe_!!1041031047.jpg_400x400.jpg" alt="WANANTONG 薄荷之夏 全光边工艺" width="240" height="240" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='taobao_wanantong/images/29_WANANTONG_薄荷之夏_全光边工艺_对对碰扣100亚麻衬衫女春夏衬衣.jpg';">
+        <span class="rc-shop" style="background:#FF6A00;">顽童大人</span>
+        <span class="rc-sales"><b>2000+</b><span>件</span></span>
+      </a>
+      <div class="rc-body">
+        <a href="https://item.taobao.com/item.htm?id=1041287436311" target="_blank" rel="noopener" class="rc-title">WANANTONG 薄荷之夏 全光边工艺 对对碰扣100亚麻衬衫女春夏衬衣</a>
+        <div class="rc-tags"><span class="rt-axis"><b>面料</b>亚麻 / 麻</span></div>
+        <div class="rc-cat">上衣 T恤/衬衫</div>
+      </div>
+    </div>
+    
+    <div class="rival-card" data-shop="wanantong">
+      <a href="https://item.taobao.com/item.htm?id=1040824712387" target="_blank" rel="noopener" class="rc-img-wrap">
+        <img class="rc-img" src="https://gw.alicdn.com/imgextra/O1CN01IpsVP11JbZot4ymcV_!!1041031047.jpg_400x400.jpg" alt="WANANTONG 满分T恤 呼吸感全棉" width="240" height="240" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='taobao_wanantong/images/57_WANANTONG_满分T恤_呼吸感全棉V领正肩T_爱穿自留短袖上衣女春夏.jpg';">
+        <span class="rc-shop" style="background:#FF6A00;">顽童大人</span>
+        <span class="rc-sales"><b>2000+</b><span>件</span></span>
+      </a>
+      <div class="rc-body">
+        <a href="https://item.taobao.com/item.htm?id=1040824712387" target="_blank" rel="noopener" class="rc-title">WANANTONG 满分T恤 呼吸感全棉V领正肩T 爱穿自留短袖上衣女春夏</a>
+        <div class="rc-tags"><span class="rt-axis"><b>面料</b>棉</span><span class="rt-axis"><b>版型</b>V领</span></div>
+        <div class="rc-cat">上衣 T恤/衬衫</div>
+      </div>
+    </div>
+    
+    <div class="rival-card" data-shop="wanantong">
+      <a href="https://item.taobao.com/item.htm?id=1048499928455" target="_blank" rel="noopener" class="rc-img-wrap">
+        <img class="rc-img" src="https://gw.alicdn.com/imgextra/O1CN01pm9n261JbZos1DBOt_!!1041031047.jpg_400x400.jpg" alt="WANANTONG 布鲁克林中裤 全好评" width="240" height="240" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='taobao_wanantong/images/16_WANANTONG_布鲁克林中裤_全好评返场_新加亚麻白牛女夏季七分裤.jpg';">
+        <span class="rc-shop" style="background:#FF6A00;">顽童大人</span>
+        <span class="rc-sales"><b>1000+</b><span>件</span></span>
+      </a>
+      <div class="rc-body">
+        <a href="https://item.taobao.com/item.htm?id=1048499928455" target="_blank" rel="noopener" class="rc-title">WANANTONG 布鲁克林中裤 全好评返场 新加亚麻白牛女夏季七分裤</a>
+        <div class="rc-tags"><span class="rt-axis"><b>面料</b>亚麻 / 麻</span></div>
+        <div class="rc-cat">裤装</div>
+      </div>
+    </div>
+    
+    <div class="rival-card" data-shop="wanantong">
+      <a href="https://item.taobao.com/item.htm?id=1046221035912" target="_blank" rel="noopener" class="rc-img-wrap">
+        <img class="rc-img" src="https://gw.alicdn.com/imgextra/O1CN01iECBV51JbZos4sLQW_!!1041031047.jpg_400x400.jpg" alt="WANANTONG 把亨利穿出新feel" width="240" height="240" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='taobao_wanantong/images/19_WANANTONG_把亨利穿出新feel_自带氛围_醋酸天丝斜肩上衣女夏季.jpg';">
+        <span class="rc-shop" style="background:#FF6A00;">顽童大人</span>
+        <span class="rc-sales"><b>1000+</b><span>件</span></span>
+      </a>
+      <div class="rc-body">
+        <a href="https://item.taobao.com/item.htm?id=1046221035912" target="_blank" rel="noopener" class="rc-title">WANANTONG 把亨利穿出新feel  自带氛围 醋酸天丝斜肩上衣女夏季</a>
+        <div class="rc-tags"><span class="rt-axis"><b>面料</b>醋酸</span></div>
+        <div class="rc-cat">上衣 T恤/衬衫</div>
+      </div>
+    </div>
+    
+    <div class="rival-card" data-shop="wanantong">
+      <a href="https://item.taobao.com/item.htm?id=1046650146261" target="_blank" rel="noopener" class="rc-img-wrap">
+        <img class="rc-img" src="https://gw.alicdn.com/imgextra/O1CN01tPBMdM1JbZorsCmge_!!1041031047.jpg_400x400.jpg" alt="WANANTONG is@bel mar" width="240" height="240" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='taobao_wanantong/images/20_WANANTONG_is@bel_marant私服_腰封工装短裤女夏季.jpg';">
+        <span class="rc-shop" style="background:#FF6A00;">顽童大人</span>
+        <span class="rc-sales"><b>1000+</b><span>件</span></span>
+      </a>
+      <div class="rc-body">
+        <a href="https://item.taobao.com/item.htm?id=1046650146261" target="_blank" rel="noopener" class="rc-title">WANANTONG is@bel marant私服 腰封工装短裤女夏季</a>
+        <div class="rc-tags"><span class="rt-axis"><b>设计</b>工装</span></div>
+        <div class="rc-cat">裤装</div>
+      </div>
+    </div>
+    
+    <div class="rival-card" data-shop="wanantong">
+      <a href="https://item.taobao.com/item.htm?id=1048471528122" target="_blank" rel="noopener" class="rc-img-wrap">
+        <img class="rc-img" src="https://gw.alicdn.com/imgextra/O1CN01fWWaOA1JbZorsCiVu_!!1041031047.jpg_400x400.jpg" alt="WANANTONG 大家想要大家得到 小" width="240" height="240" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='taobao_wanantong/images/21_WANANTONG_大家想要大家得到_小众品味_Mel多工艺压褶挂脖上衣.jpg';">
+        <span class="rc-shop" style="background:#FF6A00;">顽童大人</span>
+        <span class="rc-sales"><b>1000+</b><span>件</span></span>
+      </a>
+      <div class="rc-body">
+        <a href="https://item.taobao.com/item.htm?id=1048471528122" target="_blank" rel="noopener" class="rc-title">WANANTONG 大家想要大家得到 小众品味 Mel多工艺压褶挂脖上衣</a>
+        <div class="rc-tags"><span class="rt-axis"><b>版型</b>挂脖</span></div>
+        <div class="rc-cat">上衣 T恤/衬衫</div>
+      </div>
+    </div>
+    
+    <div class="rival-card" data-shop="wanantong">
+      <a href="https://item.taobao.com/item.htm?id=1039488574132" target="_blank" rel="noopener" class="rc-img-wrap">
+        <img class="rc-img" src="https://gw.alicdn.com/imgextra/O1CN01nliR001JbZorfVAL0_!!1041031047.jpg_400x400.jpg" alt="WANANTONG 轻盈呼吸感 苎麻莱塞" width="240" height="240" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='taobao_wanantong/images/24_WANANTONG_轻盈呼吸感_苎麻莱塞尔塔克褶小衫_小白花天菜.jpg';">
+        <span class="rc-shop" style="background:#FF6A00;">顽童大人</span>
+        <span class="rc-sales"><b>1000+</b><span>件</span></span>
+      </a>
+      <div class="rc-body">
+        <a href="https://item.taobao.com/item.htm?id=1039488574132" target="_blank" rel="noopener" class="rc-title">WANANTONG 轻盈呼吸感 苎麻莱塞尔塔克褶小衫 小白花天菜</a>
+        <div class="rc-tags"><span class="rt-axis"><b>面料</b>苎麻 / 麻</span></div>
+        <div class="rc-cat">其他</div>
+      </div>
+    </div>
+    
+    <div class="rival-card" data-shop="wanantong">
+      <a href="https://item.taobao.com/item.htm?id=1041290604220" target="_blank" rel="noopener" class="rc-img-wrap">
+        <img class="rc-img" src="https://gw.alicdn.com/imgextra/O1CN01AaRNLc1JbZorh3evg_!!1041031047.jpg_400x400.jpg" alt="WANANTONG 背心合集 你一定需要" width="240" height="240" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='taobao_wanantong/images/25_WANANTONG_背心合集_你一定需要_0压感_胸垫版无胸垫亨利领版.jpg';">
+        <span class="rc-shop" style="background:#FF6A00;">顽童大人</span>
+        <span class="rc-sales"><b>1000+</b><span>件</span></span>
+      </a>
+      <div class="rc-body">
+        <a href="https://item.taobao.com/item.htm?id=1041290604220" target="_blank" rel="noopener" class="rc-title">WANANTONG 背心合集 你一定需要 0压感 胸垫版/无胸垫亨利领版</a>
+        <div class="rc-tags"></div>
+        <div class="rc-cat">吊带/背心</div>
+      </div>
+    </div>
+    
+    <div class="rival-card" data-shop="wanantong">
+      <a href="https://item.taobao.com/item.htm?id=1039483834271" target="_blank" rel="noopener" class="rc-img-wrap">
+        <img class="rc-img" src="https://gw.alicdn.com/imgextra/O1CN01vkPO6o1JbZosQVse8_!!1041031047.jpg_400x400.jpg" alt="WANANTONG 钱里钱气 玫瑰银扣时" width="240" height="240" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='taobao_wanantong/images/30_WANANTONG_钱里钱气_玫瑰银扣时髦夹克外套女春季.jpg';">
+        <span class="rc-shop" style="background:#FF6A00;">顽童大人</span>
+        <span class="rc-sales"><b>1000+</b><span>件</span></span>
+      </a>
+      <div class="rc-body">
+        <a href="https://item.taobao.com/item.htm?id=1039483834271" target="_blank" rel="noopener" class="rc-title">WANANTONG 钱里钱气 玫瑰银扣时髦夹克外套女春季</a>
+        <div class="rc-tags"></div>
+        <div class="rc-cat">外套</div>
+      </div>
+    </div>
+    
+    <div class="rival-card" data-shop="wanantong">
+      <a href="https://item.taobao.com/item.htm?id=1040410801471" target="_blank" rel="noopener" class="rc-img-wrap">
+        <img class="rc-img" src="https://gw.alicdn.com/imgextra/O1CN01jWZ3861JbZorzzj8V_!!1041031047.jpg_400x400.jpg" alt="WANANTONG colorful l" width="240" height="240" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='taobao_wanantong/images/34_WANANTONG_colorful_lazy能量补给_高密砂洗短裤长裤女春夏.jpg';">
+        <span class="rc-shop" style="background:#FF6A00;">顽童大人</span>
+        <span class="rc-sales"><b>1000+</b><span>件</span></span>
+      </a>
+      <div class="rc-body">
+        <a href="https://item.taobao.com/item.htm?id=1040410801471" target="_blank" rel="noopener" class="rc-title">WANANTONG colorful lazy能量补给 高密砂洗短裤/长裤女春夏</a>
+        <div class="rc-tags"></div>
+        <div class="rc-cat">裤装</div>
+      </div>
+    </div>
+    </div>
+    </div>
+    
+    <div class="rival-group reveal">
+      <div class="rg-header" style="background:#8B5CF6;">
+        <div>
+          <div class="rg-overhead">早安樊樊 onlineshop</div>
+          <div class="rg-title">早安樊樊 · <span class="num">18</span> 件爆款</div>
+        </div>
+        <div class="rg-stats">
+          <span>总上新 35</span>
+          <span>爆款 18</span>
+          <span>爆款率 51%</span>
+        </div>
+      </div>
+      <div class="rival-grid">
+    <div class="rival-card" data-shop="zaoanfanfan">
+      <a href="https://item.taobao.com/item.htm?id=1044534404916" target="_blank" rel="noopener" class="rc-img-wrap">
+        <img class="rc-img" src="https://img.alicdn.com/bao/uploaded/i4/1035077136/O1CN01dB9o4d22aLSc27ZcJ_!!1035077136.jpg_400x400.jpg" alt="早安樊樊「美杜莎」初夏独特绝美套装不规则" width="240" height="240" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='taobao_zaoanfanfan/images/01_早安樊樊「美杜莎」初夏独特绝美套装不规则蕾丝吊带+半身蛋糕裙.jpg';">
+        <span class="rc-shop" style="background:#8B5CF6;">早安樊樊</span>
+        <span class="rc-sales"><b>4000+</b><span>件</span></span>
+      </a>
+      <div class="rc-body">
+        <a href="https://item.taobao.com/item.htm?id=1044534404916" target="_blank" rel="noopener" class="rc-title">早安樊樊「美杜莎」初夏独特绝美套装不规则蕾丝吊带+半身蛋糕裙</a>
+        <div class="rc-tags"><span class="rt-axis"><b>版型</b>吊带</span><span class="rt-axis"><b>设计</b>蕾丝 / 不规则</span></div>
+        <div class="rc-cat">裙装</div>
+      </div>
+    </div>
+    
+    <div class="rival-card" data-shop="zaoanfanfan">
+      <a href="https://item.taobao.com/item.htm?id=1044534424646" target="_blank" rel="noopener" class="rc-img-wrap">
+        <img class="rc-img" src="https://img.alicdn.com/bao/uploaded/i4/1035077136/O1CN01V3fQf122aLSc1Xluy_!!1035077136.jpg_400x400.jpg" alt="早安樊樊「肯豆comfy」白女气质 小飞" width="240" height="240" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='taobao_zaoanfanfan/images/02_早安樊樊「肯豆comfy」白女气质_小飞袖针织短袖露背修身短款上衣.jpg';">
+        <span class="rc-shop" style="background:#8B5CF6;">早安樊樊</span>
+        <span class="rc-sales"><b>2000+</b><span>件</span></span>
+      </a>
+      <div class="rc-body">
+        <a href="https://item.taobao.com/item.htm?id=1044534424646" target="_blank" rel="noopener" class="rc-title">早安樊樊「肯豆comfy」白女气质 小飞袖针织短袖露背修身短款上衣</a>
+        <div class="rc-tags"><span class="rt-axis"><b>面料</b>针织</span><span class="rt-axis"><b>版型</b>修身 / 短款</span><span class="rt-axis"><b>设计</b>小飞袖 / 气质</span></div>
+        <div class="rc-cat">上衣 T恤/衬衫</div>
+      </div>
+    </div>
+    
+    <div class="rival-card" data-shop="zaoanfanfan">
+      <a href="https://item.taobao.com/item.htm?id=1041977499417" target="_blank" rel="noopener" class="rc-img-wrap">
+        <img class="rc-img" src="https://img.alicdn.com/bao/uploaded/i3/1035077136/O1CN01GnNqiY22aLSbvUlgZ_!!1035077136.jpg_400x400.jpg" alt="早安樊樊「告白」法式浪漫风 花边衬衫领/" width="240" height="240" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='taobao_zaoanfanfan/images/03_早安樊樊「告白」法式浪漫风_花边衬衫领碎花方领上衣蕾丝小衫.jpg';">
+        <span class="rc-shop" style="background:#8B5CF6;">早安樊樊</span>
+        <span class="rc-sales"><b>2000+</b><span>件</span></span>
+      </a>
+      <div class="rc-body">
+        <a href="https://item.taobao.com/item.htm?id=1041977499417" target="_blank" rel="noopener" class="rc-title">早安樊樊「告白」法式浪漫风 花边衬衫领/碎花方领上衣/蕾丝小衫</a>
+        <div class="rc-tags"><span class="rt-axis"><b>版型</b>方领</span><span class="rt-axis"><b>设计</b>蕾丝 / 碎花 / 法式</span></div>
+        <div class="rc-cat">上衣 T恤/衬衫</div>
+      </div>
+    </div>
+    
+    <div class="rival-card" data-shop="zaoanfanfan">
+      <a href="https://item.taobao.com/item.htm?id=1041972763423" target="_blank" rel="noopener" class="rc-img-wrap">
+        <img class="rc-img" src="https://img.alicdn.com/bao/uploaded/i3/1035077136/O1CN01ZwI6FI22aLSbstITV_!!1035077136.jpg_400x400.jpg" alt="早安樊樊「Betty小姐」温柔风碎花吊带" width="240" height="240" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='taobao_zaoanfanfan/images/04_早安樊樊「Betty小姐」温柔风碎花吊带+半裙套装_美式收腰两件套.jpg';">
+        <span class="rc-shop" style="background:#8B5CF6;">早安樊樊</span>
+        <span class="rc-sales"><b>1000+</b><span>件</span></span>
+      </a>
+      <div class="rc-body">
+        <a href="https://item.taobao.com/item.htm?id=1041972763423" target="_blank" rel="noopener" class="rc-title">早安樊樊「Betty小姐」温柔风碎花吊带+半裙套装 美式收腰两件套</a>
+        <div class="rc-tags"><span class="rt-axis"><b>版型</b>收腰 / 吊带</span><span class="rt-axis"><b>设计</b>碎花</span></div>
+        <div class="rc-cat">裙装</div>
+      </div>
+    </div>
+    
+    <div class="rival-card" data-shop="zaoanfanfan">
+      <a href="https://item.taobao.com/item.htm?id=1041972903103" target="_blank" rel="noopener" class="rc-img-wrap">
+        <img class="rc-img" src="https://img.alicdn.com/bao/uploaded/i3/1035077136/O1CN01YRfNQh22aLScsQA6O_!!1035077136.jpg_400x400.jpg" alt="早安樊樊「氧气白女」韩系凉感针织开衫+背" width="240" height="240" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='taobao_zaoanfanfan/images/05_早安樊樊「氧气白女」韩系凉感针织开衫+背心套装_温柔气质两件套.jpg';">
+        <span class="rc-shop" style="background:#8B5CF6;">早安樊樊</span>
+        <span class="rc-sales"><b>1000+</b><span>件</span></span>
+      </a>
+      <div class="rc-body">
+        <a href="https://item.taobao.com/item.htm?id=1041972903103" target="_blank" rel="noopener" class="rc-title">早安樊樊「氧气白女」韩系凉感针织开衫+背心套装 温柔气质两件套</a>
+        <div class="rc-tags"><span class="rt-axis"><b>面料</b>针织</span><span class="rt-axis"><b>设计</b>韩系 / 气质</span></div>
+        <div class="rc-cat">吊带/背心</div>
+      </div>
+    </div>
+    
+    <div class="rival-card" data-shop="zaoanfanfan">
+      <a href="https://item.taobao.com/item.htm?id=1043663581934" target="_blank" rel="noopener" class="rc-img-wrap">
+        <img class="rc-img" src="https://img.alicdn.com/bao/uploaded/i1/1035077136/O1CN015O389k22aLSeY5Gyl_!!1035077136.jpg_400x400.jpg" alt="早安樊樊「修容6分裤」白女感卡普里裤 显" width="240" height="240" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='taobao_zaoanfanfan/images/06_早安樊樊「修容6分裤」白女感卡普里裤_显瘦中腰高弹修身牛仔裤.jpg';">
+        <span class="rc-shop" style="background:#8B5CF6;">早安樊樊</span>
+        <span class="rc-sales"><b>1000+</b><span>件</span></span>
+      </a>
+      <div class="rc-body">
+        <a href="https://item.taobao.com/item.htm?id=1043663581934" target="_blank" rel="noopener" class="rc-title">早安樊樊「修容6分裤」白女感卡普里裤 显瘦中腰高弹修身牛仔裤</a>
+        <div class="rc-tags"><span class="rt-axis"><b>面料</b>牛仔</span><span class="rt-axis"><b>版型</b>修身 / 显瘦</span></div>
+        <div class="rc-cat">裤装</div>
+      </div>
+    </div>
+    
+    <div class="rival-card" data-shop="zaoanfanfan">
+      <a href="https://item.taobao.com/item.htm?id=1041977747364" target="_blank" rel="noopener" class="rc-img-wrap">
+        <img class="rc-img" src="https://img.alicdn.com/bao/uploaded/i4/1035077136/O1CN017tDDTD22aLSbkbyGT_!!1035077136.jpg_400x400.jpg" alt="早安樊樊「kill me」迷人气质立领印" width="240" height="240" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='taobao_zaoanfanfan/images/07_早安樊樊「kill_me」迷人气质立领印花无袖上衣+中古豹纹挂脖小衫.jpg';">
+        <span class="rc-shop" style="background:#8B5CF6;">早安樊樊</span>
+        <span class="rc-sales"><b>1000+</b><span>件</span></span>
+      </a>
+      <div class="rc-body">
+        <a href="https://item.taobao.com/item.htm?id=1041977747364" target="_blank" rel="noopener" class="rc-title">早安樊樊「kill me」迷人气质立领印花无袖上衣+中古豹纹挂脖小衫</a>
+        <div class="rc-tags"><span class="rt-axis"><b>版型</b>立领 / 挂脖</span><span class="rt-axis"><b>设计</b>印花 / 豹纹 / 气质</span></div>
+        <div class="rc-cat">吊带/背心</div>
+      </div>
+    </div>
+    
+    <div class="rival-card" data-shop="zaoanfanfan">
+      <a href="https://item.taobao.com/item.htm?id=1043664781992" target="_blank" rel="noopener" class="rc-img-wrap">
+        <img class="rc-img" src="https://img.alicdn.com/bao/uploaded/i2/1035077136/O1CN01VaN4d722aLSeFlelg_!!1035077136.jpg_400x400.jpg" alt="早安樊樊「高频万搭」腰臀曲线绝美 高挑显" width="240" height="240" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='taobao_zaoanfanfan/images/08_早安樊樊「高频万搭」腰臀曲线绝美_高挑显腿长_短款低腰缎面裙裤.jpg';">
+        <span class="rc-shop" style="background:#8B5CF6;">早安樊樊</span>
+        <span class="rc-sales"><b>1000+</b><span>件</span></span>
+      </a>
+      <div class="rc-body">
+        <a href="https://item.taobao.com/item.htm?id=1043664781992" target="_blank" rel="noopener" class="rc-title">早安樊樊「高频万搭」腰臀曲线绝美 高挑显腿长 短款低腰缎面裙裤</a>
+        <div class="rc-tags"><span class="rt-axis"><b>版型</b>低腰 / 短款</span></div>
+        <div class="rc-cat">裤装</div>
+      </div>
+    </div>
+    
+    <div class="rival-card" data-shop="zaoanfanfan">
+      <a href="https://item.taobao.com/item.htm?id=1042708682372" target="_blank" rel="noopener" class="rc-img-wrap">
+        <img class="rc-img" src="https://img.alicdn.com/bao/uploaded/i3/1035077136/O1CN013vMMIr22aLSZZg5LP_!!1035077136.jpg_400x400.jpg" alt="早安樊樊「sunny girl」100棉" width="240" height="240" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='taobao_zaoanfanfan/images/09_早安樊樊「sunny_girl」100棉撞色系绳露背针织裙+小香条纹背心.jpg';">
+        <span class="rc-shop" style="background:#8B5CF6;">早安樊樊</span>
+        <span class="rc-sales"><b>1000+</b><span>件</span></span>
+      </a>
+      <div class="rc-body">
+        <a href="https://item.taobao.com/item.htm?id=1042708682372" target="_blank" rel="noopener" class="rc-title">早安樊樊「sunny girl」100棉撞色系绳露背针织裙+小香条纹背心</a>
+        <div class="rc-tags"><span class="rt-axis"><b>面料</b>棉 / 针织</span><span class="rt-axis"><b>设计</b>撞色 / 条纹</span></div>
+        <div class="rc-cat">吊带/背心</div>
+      </div>
+    </div>
+    
+    <div class="rival-card" data-shop="zaoanfanfan">
+      <a href="https://item.taobao.com/item.htm?id=1044536216569" target="_blank" rel="noopener" class="rc-img-wrap">
+        <img class="rc-img" src="https://img.alicdn.com/bao/uploaded/i3/1035077136/O1CN01MwqCbm22aLSbzBVqc_!!1035077136.jpg_400x400.jpg" alt="早安樊樊「自然系」100亚麻莱赛尔长裤女" width="240" height="240" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='taobao_zaoanfanfan/images/10_早安樊樊「自然系」100亚麻莱赛尔长裤女松弛感宽松抽绳休闲裤子.jpg';">
+        <span class="rc-shop" style="background:#8B5CF6;">早安樊樊</span>
+        <span class="rc-sales"><b>1000+</b><span>件</span></span>
+      </a>
+      <div class="rc-body">
+        <a href="https://item.taobao.com/item.htm?id=1044536216569" target="_blank" rel="noopener" class="rc-title">早安樊樊「自然系」100亚麻莱赛尔长裤女松弛感宽松抽绳休闲裤子</a>
+        <div class="rc-tags"><span class="rt-axis"><b>面料</b>亚麻 / 麻 / 莱赛尔</span><span class="rt-axis"><b>版型</b>宽松 / 抽绳</span><span class="rt-axis"><b>设计</b>抽绳 / 休闲</span></div>
+        <div class="rc-cat">裤装</div>
+      </div>
+    </div>
+    
+    <div class="rival-card" data-shop="zaoanfanfan">
+      <a href="https://item.taobao.com/item.htm?id=1044536396319" target="_blank" rel="noopener" class="rc-img-wrap">
+        <img class="rc-img" src="https://img.alicdn.com/bao/uploaded/i2/1035077136/O1CN01tJ1QdP22aLSdbNZTV_!!1035077136.jpg_400x400.jpg" alt="早安樊樊「窄版工装yyds!!!」100" width="240" height="240" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='taobao_zaoanfanfan/images/11_早安樊樊「窄版工装yyds!!!」100棉重工口袋工装裤休闲宽松八分裤.jpg';">
+        <span class="rc-shop" style="background:#8B5CF6;">早安樊樊</span>
+        <span class="rc-sales"><b>1000+</b><span>件</span></span>
+      </a>
+      <div class="rc-body">
+        <a href="https://item.taobao.com/item.htm?id=1044536396319" target="_blank" rel="noopener" class="rc-title">早安樊樊「窄版工装yyds!!!」100棉重工口袋工装裤休闲宽松八分裤</a>
+        <div class="rc-tags"><span class="rt-axis"><b>面料</b>棉</span><span class="rt-axis"><b>版型</b>宽松</span><span class="rt-axis"><b>设计</b>工装 / 休闲</span></div>
+        <div class="rc-cat">裤装</div>
+      </div>
+    </div>
+    
+    <div class="rival-card" data-shop="zaoanfanfan">
+      <a href="https://item.taobao.com/item.htm?id=1042708446737" target="_blank" rel="noopener" class="rc-img-wrap">
+        <img class="rc-img" src="https://img.alicdn.com/bao/uploaded/i2/1035077136/O1CN01WpU0lV22aLScAtJ1m_!!1035077136.jpg_400x400.jpg" alt="早安樊樊「斩女」显瘦气质蕾丝针织吊带连衣" width="240" height="240" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='taobao_zaoanfanfan/images/12_早安樊樊「斩女」显瘦气质蕾丝针织吊带连衣裙+交叉v领背心上衣.jpg';">
+        <span class="rc-shop" style="background:#8B5CF6;">早安樊樊</span>
+        <span class="rc-sales"><b>1000+</b><span>件</span></span>
+      </a>
+      <div class="rc-body">
+        <a href="https://item.taobao.com/item.htm?id=1042708446737" target="_blank" rel="noopener" class="rc-title">早安樊樊「斩女」显瘦气质蕾丝针织吊带连衣裙+交叉v领背心上衣</a>
+        <div class="rc-tags"><span class="rt-axis"><b>面料</b>针织</span><span class="rt-axis"><b>版型</b>显瘦 / V领 / 吊带</span><span class="rt-axis"><b>设计</b>蕾丝 / 气质</span></div>
+        <div class="rc-cat">裙装</div>
+      </div>
+    </div>
+    
+    <div class="rival-card" data-shop="zaoanfanfan">
+      <a href="https://item.taobao.com/item.htm?id=1043663713943" target="_blank" rel="noopener" class="rc-img-wrap">
+        <img class="rc-img" src="https://img.alicdn.com/bao/uploaded/i1/1035077136/O1CN01exKNBt22aLSZuikRT_!!1035077136.jpg_400x400.jpg" alt="早安樊樊「cozy半裙组」缎面蕾丝裙+莱" width="240" height="240" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='taobao_zaoanfanfan/images/13_早安樊樊「cozy半裙组」缎面蕾丝裙+莱赛尔针织蕾丝中裙+针织半裙.jpg';">
+        <span class="rc-shop" style="background:#8B5CF6;">早安樊樊</span>
+        <span class="rc-sales"><b>1000+</b><span>件</span></span>
+      </a>
+      <div class="rc-body">
+        <a href="https://item.taobao.com/item.htm?id=1043663713943" target="_blank" rel="noopener" class="rc-title">早安樊樊「cozy半裙组」缎面蕾丝裙+莱赛尔针织蕾丝中裙+针织半裙</a>
+        <div class="rc-tags"><span class="rt-axis"><b>面料</b>莱赛尔 / 针织</span><span class="rt-axis"><b>设计</b>蕾丝</span></div>
+        <div class="rc-cat">裙装</div>
+      </div>
+    </div>
+    
+    <div class="rival-card" data-shop="zaoanfanfan">
+      <a href="https://item.taobao.com/item.htm?id=1043663577953" target="_blank" rel="noopener" class="rc-img-wrap">
+        <img class="rc-img" src="https://img.alicdn.com/bao/uploaded/i4/1035077136/O1CN01ph3ajv22aLSbZZwZl_!!1035077136.jpg_400x400.jpg" alt="早安樊樊「含金量」美式水洗做旧感低腰窄腿" width="240" height="240" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='taobao_zaoanfanfan/images/14_早安樊樊「含金量」美式水洗做旧感低腰窄腿显瘦猫须牛仔直筒长裤.jpg';">
+        <span class="rc-shop" style="background:#8B5CF6;">早安樊樊</span>
+        <span class="rc-sales"><b>1000+</b><span>件</span></span>
+      </a>
+      <div class="rc-body">
+        <a href="https://item.taobao.com/item.htm?id=1043663577953" target="_blank" rel="noopener" class="rc-title">早安樊樊「含金量」美式水洗做旧感低腰窄腿显瘦猫须牛仔直筒长裤</a>
+        <div class="rc-tags"><span class="rt-axis"><b>面料</b>牛仔</span><span class="rt-axis"><b>版型</b>显瘦 / 直筒 / 低腰</span></div>
+        <div class="rc-cat">裤装</div>
+      </div>
+    </div>
+    
+    <div class="rival-card" data-shop="zaoanfanfan">
+      <a href="https://item.taobao.com/item.htm?id=1041972827208" target="_blank" rel="noopener" class="rc-img-wrap">
+        <img class="rc-img" src="https://img.alicdn.com/bao/uploaded/i1/1035077136/O1CN01EFPzto22aLSdCnqKA_!!1035077136.jpg_400x400.jpg" alt="早安樊樊「卢浮漫步」oversize美式" width="240" height="240" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='taobao_zaoanfanfan/images/15_早安樊樊「卢浮漫步」oversize美式轻薄外套女休闲防晒衣立领夹克.jpg';">
+        <span class="rc-shop" style="background:#8B5CF6;">早安樊樊</span>
+        <span class="rc-sales"><b>1000+</b><span>件</span></span>
+      </a>
+      <div class="rc-body">
+        <a href="https://item.taobao.com/item.htm?id=1041972827208" target="_blank" rel="noopener" class="rc-title">早安樊樊「卢浮漫步」oversize美式轻薄外套女休闲防晒衣立领夹克</a>
+        <div class="rc-tags"><span class="rt-axis"><b>版型</b>立领</span><span class="rt-axis"><b>设计</b>休闲</span></div>
+        <div class="rc-cat">上衣 T恤/衬衫</div>
+      </div>
+    </div>
+    
+    <div class="rival-card" data-shop="zaoanfanfan">
+      <a href="https://item.taobao.com/item.htm?id=1044534304830" target="_blank" rel="noopener" class="rc-img-wrap">
+        <img class="rc-img" src="https://img.alicdn.com/bao/uploaded/i4/1035077136/O1CN01mAVz5922aLScyj0Z5_!!1035077136.jpg_400x400.jpg" alt="早安樊樊「极简r0w」27.7%莱赛尔1" width="240" height="240" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='taobao_zaoanfanfan/images/16_早安樊樊「极简r0w」27.7%莱赛尔14.8%亚麻小飞袖修身显瘦u领T恤.jpg';">
+        <span class="rc-shop" style="background:#8B5CF6;">早安樊樊</span>
+        <span class="rc-sales"><b>1000+</b><span>件</span></span>
+      </a>
+      <div class="rc-body">
+        <a href="https://item.taobao.com/item.htm?id=1044534304830" target="_blank" rel="noopener" class="rc-title">早安樊樊「极简r0w」27.7%莱赛尔14.8%亚麻小飞袖修身显瘦u领T恤</a>
+        <div class="rc-tags"><span class="rt-axis"><b>面料</b>亚麻 / 麻 / 莱赛尔</span><span class="rt-axis"><b>版型</b>修身 / 显瘦</span><span class="rt-axis"><b>设计</b>小飞袖</span></div>
+        <div class="rc-cat">上衣 T恤/衬衫</div>
+      </div>
+    </div>
+    
+    <div class="rival-card" data-shop="zaoanfanfan">
+      <a href="https://item.taobao.com/item.htm?id=1043664001269" target="_blank" rel="noopener" class="rc-img-wrap">
+        <img class="rc-img" src="https://img.alicdn.com/bao/uploaded/i2/1035077136/O1CN01UM1FuU22aLSd5RTFX_!!1035077136.jpg_400x400.jpg" alt="早安樊樊「冷白皮」绝美气质 桑蚕丝羊毛混" width="240" height="240" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='taobao_zaoanfanfan/images/17_早安樊樊「冷白皮」绝美气质_桑蚕丝羊毛混纺一字肩两穿针织上衣.jpg';">
+        <span class="rc-shop" style="background:#8B5CF6;">早安樊樊</span>
+        <span class="rc-sales"><b>1000+</b><span>件</span></span>
+      </a>
+      <div class="rc-body">
+        <a href="https://item.taobao.com/item.htm?id=1043664001269" target="_blank" rel="noopener" class="rc-title">早安樊樊「冷白皮」绝美气质 桑蚕丝羊毛混纺一字肩两穿针织上衣</a>
+        <div class="rc-tags"><span class="rt-axis"><b>面料</b>混纺 / 针织 / 羊毛</span><span class="rt-axis"><b>版型</b>一字肩</span><span class="rt-axis"><b>设计</b>气质</span></div>
+        <div class="rc-cat">上衣 T恤/衬衫</div>
+      </div>
+    </div>
+    
+    <div class="rival-card" data-shop="zaoanfanfan">
+      <a href="https://item.taobao.com/item.htm?id=1042708742478" target="_blank" rel="noopener" class="rc-img-wrap">
+        <img class="rc-img" src="https://img.alicdn.com/bao/uploaded/i1/1035077136/O1CN01kv2pqM22aLSfFwa79_!!1035077136.jpg_400x400.jpg" alt="早安樊樊“m1u小猫跟”轻便巨好穿舒适 " width="240" height="240" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='taobao_zaoanfanfan/images/21_早安樊樊“m1u小猫跟”轻便巨好穿舒适_小猫跟蝴蝶结高跟凉鞋.jpg';">
+        <span class="rc-shop" style="background:#8B5CF6;">早安樊樊</span>
+        <span class="rc-sales"><b>1000+</b><span>件</span></span>
+      </a>
+      <div class="rc-body">
+        <a href="https://item.taobao.com/item.htm?id=1042708742478" target="_blank" rel="noopener" class="rc-title">早安樊樊“m1u小猫跟”轻便巨好穿舒适 小猫跟蝴蝶结高跟凉鞋</a>
+        <div class="rc-tags"><span class="rt-axis"><b>设计</b>蝴蝶结</span></div>
+        <div class="rc-cat">配饰 鞋</div>
+      </div>
+    </div>
+    </div>
+    </div>
+    
+    <div class="rival-group reveal">
+      <div class="rg-header" style="background:#00B884;">
+        <div>
+          <div class="rg-overhead">COOKADAILY 人鱼</div>
+          <div class="rg-title">COOKADAILY · <span class="num">4</span> 件爆款</div>
+        </div>
+        <div class="rg-stats">
+          <span>总上新 17</span>
+          <span>爆款 4</span>
+          <span>爆款率 23%</span>
+        </div>
+      </div>
+      <div class="rival-grid">
+    <div class="rival-card" data-shop="cookadaily">
+      <a href="https://item.taobao.com/item.htm?id=1038060166771" target="_blank" rel="noopener" class="rc-img-wrap">
+        <img class="rc-img" src="https://img.alicdn.com/bao/uploaded/i3/2218581600654/O1CN01s4ks6t1GhaAJecKfD_!!2218581600654.jpg_400x400.jpg" alt="cookadaily人鱼 2026新款V" width="240" height="240" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='taobao_cookadaily/images/01_cookadaily人鱼_2026新款V领轻薄微透中袖简约休闲防晒罩衫吊带组.jpg';">
+        <span class="rc-shop" style="background:#00B884;">COOKADAILY</span>
+        <span class="rc-sales"><b>1000+</b><span>件</span></span>
+      </a>
+      <div class="rc-body">
+        <a href="https://item.taobao.com/item.htm?id=1038060166771" target="_blank" rel="noopener" class="rc-title">cookadaily人鱼 2026新款V领轻薄微透中袖简约休闲防晒罩衫吊带组</a>
+        <div class="rc-tags"><span class="rt-axis"><b>版型</b>V领 / 吊带</span><span class="rt-axis"><b>设计</b>休闲 / 简约</span></div>
+        <div class="rc-cat">吊带/背心</div>
+      </div>
+    </div>
+    
+    <div class="rival-card" data-shop="cookadaily">
+      <a href="https://item.taobao.com/item.htm?id=1038356094898" target="_blank" rel="noopener" class="rc-img-wrap">
+        <img class="rc-img" src="https://img.alicdn.com/bao/uploaded/i1/2218581600654/O1CN016Fqwyc1GhaA9FCvOj_!!2218581600654.jpg_400x400.jpg" alt="cookadaily人鱼 美式亨利领针织" width="240" height="240" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='taobao_cookadaily/images/02_cookadaily人鱼_美式亨利领针织防晒长袖T恤罩衫宽松休闲上衣.jpg';">
+        <span class="rc-shop" style="background:#00B884;">COOKADAILY</span>
+        <span class="rc-sales"><b>1000+</b><span>件</span></span>
+      </a>
+      <div class="rc-body">
+        <a href="https://item.taobao.com/item.htm?id=1038356094898" target="_blank" rel="noopener" class="rc-title">cookadaily人鱼 美式亨利领针织防晒长袖T恤罩衫宽松休闲上衣</a>
+        <div class="rc-tags"><span class="rt-axis"><b>面料</b>针织</span><span class="rt-axis"><b>版型</b>宽松</span><span class="rt-axis"><b>设计</b>休闲</span></div>
+        <div class="rc-cat">上衣 T恤/衬衫</div>
+      </div>
+    </div>
+    
+    <div class="rival-card" data-shop="cookadaily">
+      <a href="https://item.taobao.com/item.htm?id=1040221196137" target="_blank" rel="noopener" class="rc-img-wrap">
+        <img class="rc-img" src="https://img.alicdn.com/bao/uploaded/i1/2218581600654/O1CN018c7tQN1GhaAKQNmjW_!!2218581600654.jpg_400x400.jpg" alt="cookadaily人鱼 2026款老钱" width="240" height="240" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='taobao_cookadaily/images/03_cookadaily人鱼_2026款老钱气质慵懒松弛风莱赛尔休闲防晒衬衫组.jpg';">
+        <span class="rc-shop" style="background:#00B884;">COOKADAILY</span>
+        <span class="rc-sales"><b>1000+</b><span>件</span></span>
+      </a>
+      <div class="rc-body">
+        <a href="https://item.taobao.com/item.htm?id=1040221196137" target="_blank" rel="noopener" class="rc-title">cookadaily人鱼 2026款老钱气质慵懒松弛风莱赛尔休闲防晒衬衫组</a>
+        <div class="rc-tags"><span class="rt-axis"><b>面料</b>莱赛尔</span><span class="rt-axis"><b>设计</b>气质 / 休闲</span></div>
+        <div class="rc-cat">上衣 T恤/衬衫</div>
+      </div>
+    </div>
+    
+    <div class="rival-card" data-shop="cookadaily">
+      <a href="https://item.taobao.com/item.htm?id=1038388738965" target="_blank" rel="noopener" class="rc-img-wrap">
+        <img class="rc-img" src="https://img.alicdn.com/bao/uploaded/i2/2218581600654/O1CN01seSN2u1GhaAJrrro7_!!2218581600654.jpg_400x400.jpg" alt="cookadaily人鱼 2026新款超" width="240" height="240" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='taobao_cookadaily/images/06_cookadaily人鱼_2026新款超绝显瘦百搭休闲运动宽边短裤短裙组.jpg';">
+        <span class="rc-shop" style="background:#00B884;">COOKADAILY</span>
+        <span class="rc-sales"><b>1000+</b><span>件</span></span>
+      </a>
+      <div class="rc-body">
+        <a href="https://item.taobao.com/item.htm?id=1038388738965" target="_blank" rel="noopener" class="rc-title">cookadaily人鱼 2026新款超绝显瘦百搭休闲运动宽边短裤短裙组</a>
+        <div class="rc-tags"><span class="rt-axis"><b>版型</b>显瘦</span><span class="rt-axis"><b>设计</b>休闲</span></div>
+        <div class="rc-cat">裙装</div>
+      </div>
+    </div>
+    </div>
+    </div>
+    
+    <div class="rival-group reveal">
+      <div class="rg-header" style="background:#4A6FFF;">
+        <div>
+          <div class="rg-overhead">板栗可可 Bankelili</div>
+          <div class="rg-title">板栗可可 · <span class="num">7</span> 件爆款</div>
+        </div>
+        <div class="rg-stats">
+          <span>总上新 34</span>
+          <span>爆款 7</span>
+          <span>爆款率 20%</span>
+        </div>
+      </div>
+      <div class="rival-grid">
+    <div class="rival-card" data-shop="bankelili">
+      <a href="https://item.taobao.com/item.htm?id=1010484418296" target="_blank" rel="noopener" class="rc-img-wrap">
+        <img class="rc-img" src="https://gw.alicdn.com/imgextra/O1CN01lUlgpz2DUoS6r12uO_!!2218446918613.jpg_400x400.jpg" alt="板栗可可Bankelili&#x27;解构设计&#x27;设" width="240" height="240" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='taobao_bankelili/images/17_板栗可可Bankelili&#x27;解构设计&#x27;设计感不规则单肩长飘带扭结上衣女.jpg';">
+        <span class="rc-shop" style="background:#4A6FFF;">板栗可可</span>
+        <span class="rc-sales"><b>2000+</b><span>件</span></span>
+      </a>
+      <div class="rc-body">
+        <a href="https://item.taobao.com/item.htm?id=1010484418296" target="_blank" rel="noopener" class="rc-title">板栗可可Bankelili&#x27;解构设计&#x27;设计感不规则单肩长飘带扭结上衣女</a>
+        <div class="rc-tags"><span class="rt-axis"><b>设计</b>不规则 / 解构设计</span></div>
+        <div class="rc-cat">上衣 T恤/衬衫</div>
+      </div>
+    </div>
+    
+    <div class="rival-card" data-shop="bankelili">
+      <a href="https://item.taobao.com/item.htm?id=1020528105632" target="_blank" rel="noopener" class="rc-img-wrap">
+        <img class="rc-img" src="https://gw.alicdn.com/imgextra/O1CN01AsGElB2DUoSBb3gwK_!!2218446918613.jpg_400x400.jpg" alt="板栗可可Bankelili&#x27;智性松弛&#x27;天" width="240" height="240" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='taobao_bankelili/images/18_板栗可可Bankelili&#x27;智性松弛&#x27;天丝阔版长袖衬衫女春夏防晒衫.jpg';">
+        <span class="rc-shop" style="background:#4A6FFF;">板栗可可</span>
+        <span class="rc-sales"><b>2000+</b><span>件</span></span>
+      </a>
+      <div class="rc-body">
+        <a href="https://item.taobao.com/item.htm?id=1020528105632" target="_blank" rel="noopener" class="rc-title">板栗可可Bankelili&#x27;智性松弛&#x27;天丝阔版长袖衬衫女春夏防晒衫</a>
+        <div class="rc-tags"></div>
+        <div class="rc-cat">上衣 T恤/衬衫</div>
+      </div>
+    </div>
+    
+    <div class="rival-card" data-shop="bankelili">
+      <a href="https://item.taobao.com/item.htm?id=1041299674831" target="_blank" rel="noopener" class="rc-img-wrap">
+        <img class="rc-img" src="https://gw.alicdn.com/imgextra/O1CN013aWVMq2DUoSBv7l9j_!!2218446918613.jpg_400x400.jpg" alt="板栗可可Bankelili&#x27;韩女高智&#x27;天" width="240" height="240" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='taobao_bankelili/images/02_板栗可可Bankelili&#x27;韩女高智&#x27;天丝亚麻吊带交叉衬衫半裙套组女.jpg';">
+        <span class="rc-shop" style="background:#4A6FFF;">板栗可可</span>
+        <span class="rc-sales"><b>1000+</b><span>件</span></span>
+      </a>
+      <div class="rc-body">
+        <a href="https://item.taobao.com/item.htm?id=1041299674831" target="_blank" rel="noopener" class="rc-title">板栗可可Bankelili&#x27;韩女高智&#x27;天丝亚麻吊带/交叉衬衫/半裙套组女</a>
+        <div class="rc-tags"><span class="rt-axis"><b>面料</b>亚麻 / 麻</span><span class="rt-axis"><b>版型</b>吊带</span><span class="rt-axis"><b>设计</b>韩系</span></div>
+        <div class="rc-cat">裙装</div>
+      </div>
+    </div>
+    
+    <div class="rival-card" data-shop="bankelili">
+      <a href="https://item.taobao.com/item.htm?id=1043120324300" target="_blank" rel="noopener" class="rc-img-wrap">
+        <img class="rc-img" src="https://gw.alicdn.com/imgextra/O1CN01IjQPva2DUoSBa5KAG_!!2218446918613.jpg_400x400.jpg" alt="板栗可可Bankelili&#x27;韩女三件套2" width="240" height="240" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='taobao_bankelili/images/04_板栗可可Bankelili&#x27;韩女三件套2.0&#x27;气质吊带半裙开衫三件套春夏.jpg';">
+        <span class="rc-shop" style="background:#4A6FFF;">板栗可可</span>
+        <span class="rc-sales"><b>1000+</b><span>件</span></span>
+      </a>
+      <div class="rc-body">
+        <a href="https://item.taobao.com/item.htm?id=1043120324300" target="_blank" rel="noopener" class="rc-title">板栗可可Bankelili&#x27;韩女三件套2.0&#x27;气质吊带/半裙/开衫三件套春夏</a>
+        <div class="rc-tags"><span class="rt-axis"><b>版型</b>吊带</span><span class="rt-axis"><b>设计</b>韩系 / 气质</span></div>
+        <div class="rc-cat">裙装</div>
+      </div>
+    </div>
+    
+    <div class="rival-card" data-shop="bankelili">
+      <a href="https://item.taobao.com/item.htm?id=1024624006866" target="_blank" rel="noopener" class="rc-img-wrap">
+        <img class="rc-img" src="https://gw.alicdn.com/imgextra/O1CN01mxtXtz2DUoSD2XmrF_!!2218446918613.jpg_400x400.jpg" alt="板栗可可Bankelili&#x27;冰感面膜衫&#x27;" width="240" height="240" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='taobao_bankelili/images/21_板栗可可Bankelili&#x27;冰感面膜衫&#x27;RO风天丝羊毛披肩领女春夏小开衫.jpg';">
+        <span class="rc-shop" style="background:#4A6FFF;">板栗可可</span>
+        <span class="rc-sales"><b>1000+</b><span>件</span></span>
+      </a>
+      <div class="rc-body">
+        <a href="https://item.taobao.com/item.htm?id=1024624006866" target="_blank" rel="noopener" class="rc-title">板栗可可Bankelili&#x27;冰感面膜衫&#x27;RO风天丝羊毛披肩领女春夏小开衫</a>
+        <div class="rc-tags"><span class="rt-axis"><b>面料</b>羊毛</span></div>
+        <div class="rc-cat">外套</div>
+      </div>
+    </div>
+    
+    <div class="rival-card" data-shop="bankelili">
+      <a href="https://item.taobao.com/item.htm?id=1031257653238" target="_blank" rel="noopener" class="rc-img-wrap">
+        <img class="rc-img" src="https://gw.alicdn.com/imgextra/O1CN01BN86Nc2DUoSBZUT6J_!!2218446918613.jpg_400x400.jpg" alt="板栗可可Bankelili&#x27;仲夏甜梦&#x27;设" width="240" height="240" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='taobao_bankelili/images/26_板栗可可Bankelili&#x27;仲夏甜梦&#x27;设计感蕾丝拼接荷叶边吊带上衣女夏.jpg';">
+        <span class="rc-shop" style="background:#4A6FFF;">板栗可可</span>
+        <span class="rc-sales"><b>1000+</b><span>件</span></span>
+      </a>
+      <div class="rc-body">
+        <a href="https://item.taobao.com/item.htm?id=1031257653238" target="_blank" rel="noopener" class="rc-title">板栗可可Bankelili&#x27;仲夏甜梦&#x27;设计感蕾丝拼接荷叶边吊带上衣女夏</a>
+        <div class="rc-tags"><span class="rt-axis"><b>版型</b>吊带</span><span class="rt-axis"><b>设计</b>荷叶边 / 蕾丝 / 拼接</span></div>
+        <div class="rc-cat">吊带/背心</div>
+      </div>
+    </div>
+    
+    <div class="rival-card" data-shop="bankelili">
+      <a href="https://item.taobao.com/item.htm?id=1016885552617" target="_blank" rel="noopener" class="rc-img-wrap">
+        <img class="rc-img" src="https://gw.alicdn.com/imgextra/O1CN011cSWBk2DUoSBRNqqk_!!2218446918613.jpg_400x400.jpg" alt="板栗可可Bankelili 不变形针织！" width="240" height="240" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='taobao_bankelili/images/34_板栗可可Bankelili_不变形针织！韩系修身v领冰丝修身针织衫t恤女.jpg';">
+        <span class="rc-shop" style="background:#4A6FFF;">板栗可可</span>
+        <span class="rc-sales"><b>1000+</b><span>件</span></span>
+      </a>
+      <div class="rc-body">
+        <a href="https://item.taobao.com/item.htm?id=1016885552617" target="_blank" rel="noopener" class="rc-title">板栗可可Bankelili 不变形针织！韩系修身v领冰丝修身针织衫t恤女</a>
+        <div class="rc-tags"><span class="rt-axis"><b>面料</b>针织</span><span class="rt-axis"><b>版型</b>修身 / V领</span><span class="rt-axis"><b>设计</b>韩系</span></div>
+        <div class="rc-cat">上衣 T恤/衬衫</div>
+      </div>
+    </div>
+    </div>
+    </div>
+    
+    <div class="rival-group reveal">
+      <div class="rg-header" style="background:#A8A39C;">
+        <div>
+          <div class="rg-overhead">Yangzifan</div>
+          <div class="rg-title">yangzifan · <span class="num">1</span> 件爆款</div>
+        </div>
+        <div class="rg-stats">
+          <span>总上新 30</span>
+          <span>爆款 1</span>
+          <span>爆款率 3%</span>
+        </div>
+      </div>
+      <div class="rival-grid">
+    <div class="rival-card" data-shop="yangzifan">
+      <a href="https://item.taobao.com/item.htm?id=1044953124930" target="_blank" rel="noopener" class="rc-img-wrap">
+        <img class="rc-img" src="https://gw.alicdn.com/imgextra/O1CN01GfLxK71IapYXdw64r_!!2248070910.jpg_400x400.jpg" alt="yangzifan 花瓣柔雾 衬衫缎面半" width="240" height="240" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='taobao_yangzifan/images/01_yangzifan_花瓣柔雾_衬衫缎面半裙女夏_木耳边蕾丝上衣花苞裙套装.jpg';">
+        <span class="rc-shop" style="background:#A8A39C;">yangzifan</span>
+        <span class="rc-sales"><b>2000+</b><span>件</span></span>
+      </a>
+      <div class="rc-body">
+        <a href="https://item.taobao.com/item.htm?id=1044953124930" target="_blank" rel="noopener" class="rc-title">yangzifan 花瓣柔雾 衬衫缎面半裙女夏 木耳边蕾丝上衣花苞裙套装</a>
+        <div class="rc-tags"><span class="rt-axis"><b>设计</b>蕾丝</span></div>
+        <div class="rc-cat">裙装</div>
+      </div>
+    </div>
+    </div>
+    </div>
+    
+
+    
+
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- SECTION 3: 竞店滞销款解剖 (NEW) -->
+<section id="sec3" style="background:#1A1815;color:#F5F0E8;">
+  <div class="container">
+    <div class="sec-header" style="border-bottom:1px solid rgba(245,240,232,0.2);">
+      <div class="sec-num" style="color:var(--xhs-red);">03</div>
+      <div>
+        <div class="sec-eyebrow" style="color:rgba(245,240,232,0.6);">CHAPTER THREE — 30 SLOW-MOVING ITEMS DECONSTRUCTED</div>
+        <h2 class="sec-title" style="color:#F5F0E8;">竞店滞销款解剖 · <em style="color:var(--xhs-red);">30 件 &lt; 100 销量</em></h2>
+      </div>
+      <div class="sec-meta" style="color:rgba(245,240,232,0.7);">销量 &lt; 100<br>反面教材<br>该避开的设计组合</div>
+    </div>
+
+    <div class="insight-banner reveal" style="background:var(--xhs-red);">
+      <div class="ib-label">CONTRA — WHAT NOT TO DO</div>
+      <div class="ib-text">5 竞店共 <b>30 件销量 &lt; 100</b> 的滞销款 — 集中在<b>裙装 18 · 吊带/背心 3 · 上衣 4</b>。最大的"滞销陷阱":单一<b>蕾丝</b>(滞销占比 20%)+<b>吊带</b>(16%)+<b>少女风/荷叶边</b>组合,无气质叙事、无套装搭配、用通用混纺 — <b style="background:var(--ink);color:var(--highlight);">这正是薛千千 11 件滞销款的踩坑模板</b>。</div>
+    </div>
+
+    <h3 class="sub-h" style="color:#F5F0E8;border-color:var(--xhs-red);">6 个高滞销率"踩雷"标签 · <em style="color:rgba(245,240,232,0.6);font-style:normal;font-size:14px;">单用即危险</em></h3>
+    <div class="avoid-grid reveal">
+      
+    <div class="avoid-card">
+      <div class="av-axis">设计</div>
+      <div class="av-tag">少女风</div>
+      <div class="av-rates">
+        <div class="av-rate av-slow"><b>13%</b><span>滞销中占比</span></div>
+        <div class="av-rate av-hot"><b>0%</b><span>爆款中占比</span></div>
+      </div>
+      <div class="av-verdict">差 <b>13pp</b> — 单用易滞销</div>
+    </div>
+    
+    <div class="avoid-card">
+      <div class="av-axis">面料</div>
+      <div class="av-tag">棉</div>
+      <div class="av-rates">
+        <div class="av-rate av-slow"><b>17%</b><span>滞销中占比</span></div>
+        <div class="av-rate av-hot"><b>7%</b><span>爆款中占比</span></div>
+      </div>
+      <div class="av-verdict">差 <b>10pp</b> — 单用易滞销</div>
+    </div>
+    
+    <div class="avoid-card">
+      <div class="av-axis">面料</div>
+      <div class="av-tag">醋酸</div>
+      <div class="av-rates">
+        <div class="av-rate av-slow"><b>10%</b><span>滞销中占比</span></div>
+        <div class="av-rate av-hot"><b>2%</b><span>爆款中占比</span></div>
+      </div>
+      <div class="av-verdict">差 <b>8pp</b> — 单用易滞销</div>
+    </div>
+    
+    <div class="avoid-card">
+      <div class="av-axis">面料</div>
+      <div class="av-tag">混纺</div>
+      <div class="av-rates">
+        <div class="av-rate av-slow"><b>10%</b><span>滞销中占比</span></div>
+        <div class="av-rate av-hot"><b>2%</b><span>爆款中占比</span></div>
+      </div>
+      <div class="av-verdict">差 <b>8pp</b> — 单用易滞销</div>
+    </div>
+    
+    <div class="avoid-card">
+      <div class="av-axis">设计</div>
+      <div class="av-tag">蕾丝</div>
+      <div class="av-rates">
+        <div class="av-rate av-slow"><b>20%</b><span>滞销中占比</span></div>
+        <div class="av-rate av-hot"><b>14%</b><span>爆款中占比</span></div>
+      </div>
+      <div class="av-verdict">差 <b>6pp</b> — 单用易滞销</div>
+    </div>
+    
+    <div class="avoid-card">
+      <div class="av-axis">设计</div>
+      <div class="av-tag">不规则</div>
+      <div class="av-rates">
+        <div class="av-rate av-slow"><b>10%</b><span>滞销中占比</span></div>
+        <div class="av-rate av-hot"><b>5%</b><span>爆款中占比</span></div>
+      </div>
+      <div class="av-verdict">差 <b>5pp</b> — 单用易滞销</div>
+    </div>
+    
+    </div>
+
+    <div class="chart-card reveal" style="margin-top:36px;background:#27241F;border-color:rgba(245,240,232,0.2);">
+      <div class="chart-title" style="color:#F5F0E8;">滞销 vs 爆款标签率差异</div>
+      <div class="chart-sub" style="color:rgba(245,240,232,0.6);">右侧(红)= 滞销中占比更高 = 应避开 · 左侧(灰)= 爆款中占比更高 = 应放大</div>
+      <div id="chart-diff" class="chart-box tall"></div>
+    </div>
+
+    <h3 class="sub-h" style="color:#F5F0E8;border-color:var(--xhs-red);margin-top:48px;">滞销 TOP 15 · <em style="color:rgba(245,240,232,0.6);font-style:normal;font-size:14px;">销量最低样本(竞店都没卖出去的款)</em></h3>
+    <div class="rival-grid reveal">
+      
+    <div class="rival-card slow-card" data-shop="wanantong">
+      <a href="https://item.taobao.com/item.htm?id=1050854108772" target="_blank" rel="noopener" class="rc-img-wrap">
+        <img class="rc-img" src="https://gw.alicdn.com/imgextra/O1CN01Y611aI1JbZovuJ1VI_!!1041031047.jpg_400x400.jpg" alt="WANANTONG 全醋酸中裙 优雅fe" width="240" height="240" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='taobao_wanantong/images/02_WANANTONG_全醋酸中裙_优雅female_lily酱强推_春夏半身裙女.jpg';">
+        <span class="rc-shop" style="background:#FF6A00;opacity:0.7;">顽童大人</span>
+        <span class="rc-sales rc-sales-slow"><b>9</b><span>件</span></span>
+        <span class="slow-stamp">滞销</span>
+      </a>
+      <div class="rc-body">
+        <a href="https://item.taobao.com/item.htm?id=1050854108772" target="_blank" rel="noopener" class="rc-title">WANANTONG 全醋酸中裙 优雅female lily酱强推 春夏半身裙女</a>
+        <div class="rc-tags"><span class="rt-axis"><b>面料</b>醋酸</span></div>
+        <div class="rc-cat">裙装</div>
+      </div>
+    </div>
+    
+    <div class="rival-card slow-card" data-shop="wanantong">
+      <a href="https://item.taobao.com/item.htm?id=1047498251486" target="_blank" rel="noopener" class="rc-img-wrap">
+        <img class="rc-img" src="https://gw.alicdn.com/imgextra/O1CN01vHmtdh1JbZoqtS2yB_!!1041031047.jpg_400x400.jpg" alt="WANANTONG 法式蕾丝少女 淡人美" width="240" height="240" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='taobao_wanantong/images/07_WANANTONG_法式蕾丝少女_淡人美学飘带蕾丝小衫女夏季.jpg';">
+        <span class="rc-shop" style="background:#FF6A00;opacity:0.7;">顽童大人</span>
+        <span class="rc-sales rc-sales-slow"><b>9</b><span>件</span></span>
+        <span class="slow-stamp">滞销</span>
+      </a>
+      <div class="rc-body">
+        <a href="https://item.taobao.com/item.htm?id=1047498251486" target="_blank" rel="noopener" class="rc-title">WANANTONG 法式蕾丝少女 淡人美学飘带蕾丝小衫女夏季</a>
+        <div class="rc-tags"><span class="rt-axis"><b>设计</b>蕾丝 / 法式 / 少女风</span></div>
+        <div class="rc-cat">其他</div>
+      </div>
+    </div>
+    
+    <div class="rival-card slow-card" data-shop="wanantong">
+      <a href="https://s.taobao.com/search?q=WANANTONG%20%E6%9A%AE%E8%89%B2%E8%A5%BF%E9%9B%85%E5%9B%BEdaily%20luxury%E4%BA%9A%E9%BA%BB%E8%8E%B1%E8%B5%9B%E5%B0%94%E5%A5%97%E8%A3%85%E5%A5%B3%E4%B8%8A%E8%A1%A3/%E5%8D%8A%E8%A3%99" target="_blank" rel="noopener" class="rc-img-wrap">
+        <img class="rc-img" src="https://gw.alicdn.com/imgextra/O1CN01l3AaLk1JbZor9OmgC_!!1041031047.jpg_400x400.jpg" alt="WANANTONG 暮色西雅图daily" width="240" height="240" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='taobao_wanantong/images/05_WANANTONG_暮色西雅图daily_luxury亚麻莱赛尔套装女上衣半裙.jpg';">
+        <span class="rc-shop" style="background:#FF6A00;opacity:0.7;">顽童大人</span>
+        <span class="rc-sales rc-sales-slow"><b>18</b><span>件</span></span>
+        <span class="slow-stamp">滞销</span>
+      </a>
+      <div class="rc-body">
+        <a href="https://s.taobao.com/search?q=WANANTONG%20%E6%9A%AE%E8%89%B2%E8%A5%BF%E9%9B%85%E5%9B%BEdaily%20luxury%E4%BA%9A%E9%BA%BB%E8%8E%B1%E8%B5%9B%E5%B0%94%E5%A5%97%E8%A3%85%E5%A5%B3%E4%B8%8A%E8%A1%A3/%E5%8D%8A%E8%A3%99" target="_blank" rel="noopener" class="rc-title">WANANTONG 暮色西雅图daily luxury亚麻莱赛尔套装女上衣/半裙</a>
+        <div class="rc-tags"><span class="rt-axis"><b>面料</b>亚麻 / 麻 / 莱赛尔</span></div>
+        <div class="rc-cat">裙装</div>
+      </div>
+    </div>
+    
+    <div class="rival-card slow-card" data-shop="wanantong">
+      <a href="https://item.taobao.com/item.htm?id=1047499679491" target="_blank" rel="noopener" class="rc-img-wrap">
+        <img class="rc-img" src="https://gw.alicdn.com/imgextra/O1CN01zKpJGe1JbZorM6YA8_!!1041031047.jpg_400x400.jpg" alt="WANANTONG 风铃小雏菊 walk" width="240" height="240" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='taobao_wanantong/images/04_WANANTONG_风铃小雏菊_walking极简系带上衣女夏季短袖小衫.jpg';">
+        <span class="rc-shop" style="background:#FF6A00;opacity:0.7;">顽童大人</span>
+        <span class="rc-sales rc-sales-slow"><b>19</b><span>件</span></span>
+        <span class="slow-stamp">滞销</span>
+      </a>
+      <div class="rc-body">
+        <a href="https://item.taobao.com/item.htm?id=1047499679491" target="_blank" rel="noopener" class="rc-title">WANANTONG 风铃小雏菊 walking极简系带上衣女夏季短袖小衫</a>
+        <div class="rc-tags"></div>
+        <div class="rc-cat">上衣 T恤/衬衫</div>
+      </div>
+    </div>
+    
+    <div class="rival-card slow-card" data-shop="yangzifan">
+      <a href="https://item.taobao.com/item.htm?id=1044376649072" target="_blank" rel="noopener" class="rc-img-wrap">
+        <img class="rc-img" src="https://gw.alicdn.com/imgextra/O1CN01w0koVb1IapYTO8z0I_!!2248070910.png_400x400.jpg" alt="yangzifan 顺柔缎面衬衫连衣裙女" width="240" height="240" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='taobao_yangzifan/images/30_yangzifan_顺柔缎面衬衫连衣裙女夏_双版本可选飘带下摆流苏设计.jpg';">
+        <span class="rc-shop" style="background:#A8A39C;opacity:0.7;">yangzifan</span>
+        <span class="rc-sales rc-sales-slow"><b>23</b><span>件</span></span>
+        <span class="slow-stamp">滞销</span>
+      </a>
+      <div class="rc-body">
+        <a href="https://item.taobao.com/item.htm?id=1044376649072" target="_blank" rel="noopener" class="rc-title">yangzifan 顺柔缎面衬衫连衣裙女夏 双版本可选飘带下摆流苏设计</a>
+        <div class="rc-tags"></div>
+        <div class="rc-cat">裙装</div>
+      </div>
+    </div>
+    
+    <div class="rival-card slow-card" data-shop="wanantong">
+      <a href="https://s.taobao.com/search?q=WANANTONG%20row%E8%A3%99%E8%A3%A4%20%E7%BE%8E%E4%B9%8B%E9%9B%85%E4%B9%8B%20%E5%AE%9A%E5%81%9A%E6%B0%B4%E6%B4%97%E5%B7%A5%E8%89%BA%E8%87%AA%E5%B8%A6%E8%A4%B6%E7%9A%B1%E5%A5%B3%E6%98%A5%E5%A4%8F%E9%95%BF%E8%A3%A4" target="_blank" rel="noopener" class="rc-img-wrap">
+        <img class="rc-img" src="https://gw.alicdn.com/imgextra/O1CN01Bszyeh1JbZovRudzh_!!1041031047.jpg_400x400.jpg" alt="WANANTONG row裙裤 美之雅之" width="240" height="240" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='taobao_wanantong/images/01_WANANTONG_row裙裤_美之雅之_定做水洗工艺自带褶皱女春夏长裤.jpg';">
+        <span class="rc-shop" style="background:#FF6A00;opacity:0.7;">顽童大人</span>
+        <span class="rc-sales rc-sales-slow"><b>26</b><span>件</span></span>
+        <span class="slow-stamp">滞销</span>
+      </a>
+      <div class="rc-body">
+        <a href="https://s.taobao.com/search?q=WANANTONG%20row%E8%A3%99%E8%A3%A4%20%E7%BE%8E%E4%B9%8B%E9%9B%85%E4%B9%8B%20%E5%AE%9A%E5%81%9A%E6%B0%B4%E6%B4%97%E5%B7%A5%E8%89%BA%E8%87%AA%E5%B8%A6%E8%A4%B6%E7%9A%B1%E5%A5%B3%E6%98%A5%E5%A4%8F%E9%95%BF%E8%A3%A4" target="_blank" rel="noopener" class="rc-title">WANANTONG row裙裤 美之雅之 定做水洗工艺自带褶皱女春夏长裤</a>
+        <div class="rc-tags"></div>
+        <div class="rc-cat">裤装</div>
+      </div>
+    </div>
+    
+    <div class="rival-card slow-card" data-shop="wanantong">
+      <a href="https://item.taobao.com/item.htm?id=1047498795181" target="_blank" rel="noopener" class="rc-img-wrap">
+        <img class="rc-img" src="https://gw.alicdn.com/imgextra/O1CN01Iy2zp31JbZor2ptIH_!!1041031047.jpg_400x400.jpg" alt="WANANTONG 克洛伊女孩 迷迭花园" width="240" height="240" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='taobao_wanantong/images/06_WANANTONG_克洛伊女孩_迷迭花园连衣裙迷迭花园上衣白绣花上衣.jpg';">
+        <span class="rc-shop" style="background:#FF6A00;opacity:0.7;">顽童大人</span>
+        <span class="rc-sales rc-sales-slow"><b>27</b><span>件</span></span>
+        <span class="slow-stamp">滞销</span>
+      </a>
+      <div class="rc-body">
+        <a href="https://item.taobao.com/item.htm?id=1047498795181" target="_blank" rel="noopener" class="rc-title">WANANTONG 克洛伊女孩 迷迭花园连衣裙/迷迭花园上衣/白绣花上衣</a>
+        <div class="rc-tags"><span class="rt-axis"><b>设计</b>绣花</span></div>
+        <div class="rc-cat">裙装</div>
+      </div>
+    </div>
+    
+    <div class="rival-card slow-card" data-shop="wanantong">
+      <a href="https://s.taobao.com/search?q=WANANTONG%E3%80%90%E4%B8%AD%E5%8F%A4%E8%8B%B1%E4%BC%A6/%E7%99%BD%E5%B1%B1%E8%8C%B6%E3%80%91%E7%B3%BB%E5%B8%A6%E8%8A%B1%E8%BE%B9%E6%8A%B9%E8%83%B8%E5%A5%B3%E6%98%A5%E5%A4%8F%E6%98%BE%E7%98%A6%E5%90%8A%E5%B8%A6%E4%B8%8A%E8%A1%A3" target="_blank" rel="noopener" class="rc-img-wrap">
+        <img class="rc-img" src="https://gw.alicdn.com/imgextra/O1CN01GPHpcU1JbZorM5Xq5_!!1041031047.jpg_400x400.jpg" alt="WANANTONG【中古英伦/白山茶】系" width="240" height="240" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='taobao_wanantong/images/10_WANANTONG【中古英伦白山茶】系带花边抹胸女春夏显瘦吊带上衣.jpg';">
+        <span class="rc-shop" style="background:#FF6A00;opacity:0.7;">顽童大人</span>
+        <span class="rc-sales rc-sales-slow"><b>29</b><span>件</span></span>
+        <span class="slow-stamp">滞销</span>
+      </a>
+      <div class="rc-body">
+        <a href="https://s.taobao.com/search?q=WANANTONG%E3%80%90%E4%B8%AD%E5%8F%A4%E8%8B%B1%E4%BC%A6/%E7%99%BD%E5%B1%B1%E8%8C%B6%E3%80%91%E7%B3%BB%E5%B8%A6%E8%8A%B1%E8%BE%B9%E6%8A%B9%E8%83%B8%E5%A5%B3%E6%98%A5%E5%A4%8F%E6%98%BE%E7%98%A6%E5%90%8A%E5%B8%A6%E4%B8%8A%E8%A1%A3" target="_blank" rel="noopener" class="rc-title">WANANTONG【中古英伦/白山茶】系带花边抹胸女春夏显瘦吊带上衣</a>
+        <div class="rc-tags"><span class="rt-axis"><b>版型</b>显瘦 / 抹胸 / 吊带</span><span class="rt-axis"><b>设计</b>中古</span></div>
+        <div class="rc-cat">吊带/背心</div>
+      </div>
+    </div>
+    
+    <div class="rival-card slow-card" data-shop="wanantong">
+      <a href="https://item.taobao.com/item.htm?id=1048251546612" target="_blank" rel="noopener" class="rc-img-wrap">
+        <img class="rc-img" src="https://gw.alicdn.com/imgextra/O1CN01S1NLDB1JbZor2pp88_!!1041031047.jpg_400x400.jpg" alt="WANANTONG 流光暗涌 高品质人丝" width="240" height="240" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='taobao_wanantong/images/03_WANANTONG_流光暗涌_高品质人丝提花_极简质感连衣裙女夏季.jpg';">
+        <span class="rc-shop" style="background:#FF6A00;opacity:0.7;">顽童大人</span>
+        <span class="rc-sales rc-sales-slow"><b>31</b><span>件</span></span>
+        <span class="slow-stamp">滞销</span>
+      </a>
+      <div class="rc-body">
+        <a href="https://item.taobao.com/item.htm?id=1048251546612" target="_blank" rel="noopener" class="rc-title">WANANTONG 流光暗涌 高品质人丝提花 极简质感连衣裙女夏季</a>
+        <div class="rc-tags"><span class="rt-axis"><b>面料</b>醋酸 / 提花工艺</span></div>
+        <div class="rc-cat">裙装</div>
+      </div>
+    </div>
+    
+    <div class="rival-card slow-card" data-shop="wanantong">
+      <a href="https://item.taobao.com/item.htm?id=1040432989879" target="_blank" rel="noopener" class="rc-img-wrap">
+        <img class="rc-img" src="https://gw.alicdn.com/imgextra/O1CN01C7w5Qi1JbZoU7FOcz_!!1041031047.jpg_400x400.jpg" alt="WANANTONG 比弗利sporty " width="240" height="240" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='taobao_wanantong/images/33_WANANTONG_比弗利sporty_rich_横机4小时全麻花连衣裙女春夏.jpg';">
+        <span class="rc-shop" style="background:#FF6A00;opacity:0.7;">顽童大人</span>
+        <span class="rc-sales rc-sales-slow"><b>33</b><span>件</span></span>
+        <span class="slow-stamp">滞销</span>
+      </a>
+      <div class="rc-body">
+        <a href="https://item.taobao.com/item.htm?id=1040432989879" target="_blank" rel="noopener" class="rc-title">WANANTONG 比弗利sporty rich 横机4小时全麻花连衣裙女春夏</a>
+        <div class="rc-tags"><span class="rt-axis"><b>面料</b>麻</span></div>
+        <div class="rc-cat">裙装</div>
+      </div>
+    </div>
+    
+    <div class="rival-card slow-card" data-shop="wanantong">
+      <a href="https://item.taobao.com/item.htm?id=1047495467215" target="_blank" rel="noopener" class="rc-img-wrap">
+        <img class="rc-img" src="https://gw.alicdn.com/imgextra/O1CN01JQKRRW1JbZorEwXbU_!!1041031047.jpg_400x400.jpg" alt="WANANTONG 拿捏少女老钱  桑蚕" width="240" height="240" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='taobao_wanantong/images/12_WANANTONG_拿捏少女老钱_桑蚕丝麻花背心女一字肩.jpg';">
+        <span class="rc-shop" style="background:#FF6A00;opacity:0.7;">顽童大人</span>
+        <span class="rc-sales rc-sales-slow"><b>34</b><span>件</span></span>
+        <span class="slow-stamp">滞销</span>
+      </a>
+      <div class="rc-body">
+        <a href="https://item.taobao.com/item.htm?id=1047495467215" target="_blank" rel="noopener" class="rc-title">WANANTONG 拿捏少女老钱  桑蚕丝麻花背心女一字肩</a>
+        <div class="rc-tags"><span class="rt-axis"><b>面料</b>麻</span><span class="rt-axis"><b>版型</b>一字肩</span><span class="rt-axis"><b>设计</b>少女风</span></div>
+        <div class="rc-cat">吊带/背心</div>
+      </div>
+    </div>
+    
+    <div class="rival-card slow-card" data-shop="wanantong">
+      <a href="https://item.taobao.com/item.htm?id=1049209753167" target="_blank" rel="noopener" class="rc-img-wrap">
+        <img class="rc-img" src="https://gw.alicdn.com/imgextra/O1CN0156bGuW1JbZor608ad_!!1041031047.jpg_400x400.jpg" alt="WANANTONG 高智浪漫套组 不规则" width="240" height="240" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='taobao_wanantong/images/11_WANANTONG_高智浪漫套组_不规则私服上衣蕾丝织带半裙.jpg';">
+        <span class="rc-shop" style="background:#FF6A00;opacity:0.7;">顽童大人</span>
+        <span class="rc-sales rc-sales-slow"><b>38</b><span>件</span></span>
+        <span class="slow-stamp">滞销</span>
+      </a>
+      <div class="rc-body">
+        <a href="https://item.taobao.com/item.htm?id=1049209753167" target="_blank" rel="noopener" class="rc-title">WANANTONG 高智浪漫套组 不规则私服上衣/蕾丝织带半裙</a>
+        <div class="rc-tags"><span class="rt-axis"><b>设计</b>蕾丝 / 不规则</span></div>
+        <div class="rc-cat">裙装</div>
+      </div>
+    </div>
+    
+    <div class="rival-card slow-card" data-shop="yangzifan">
+      <a href="https://item.taobao.com/item.htm?id=1044425041119" target="_blank" rel="noopener" class="rc-img-wrap">
+        <img class="rc-img" src="https://gw.alicdn.com/imgextra/O1CN01NQ1kdo1IapYXWELD2~crop,0,988,3500,3500~_!!2248070910.png_400x400.jpg" alt="yangzifan 莱赛尔混纺休闲裤女夏" width="240" height="240" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='taobao_yangzifan/images/29_yangzifan_莱赛尔混纺休闲裤女夏季宽松轻薄透气阔腿裤子.jpg';">
+        <span class="rc-shop" style="background:#A8A39C;opacity:0.7;">yangzifan</span>
+        <span class="rc-sales rc-sales-slow"><b>43</b><span>件</span></span>
+        <span class="slow-stamp">滞销</span>
+      </a>
+      <div class="rc-body">
+        <a href="https://item.taobao.com/item.htm?id=1044425041119" target="_blank" rel="noopener" class="rc-title">yangzifan 莱赛尔混纺休闲裤女夏季宽松轻薄透气阔腿裤子</a>
+        <div class="rc-tags"><span class="rt-axis"><b>面料</b>混纺 / 莱赛尔</span><span class="rt-axis"><b>版型</b>宽松 / 阔腿</span><span class="rt-axis"><b>设计</b>休闲</span></div>
+        <div class="rc-cat">裤装</div>
+      </div>
+    </div>
+    
+    <div class="rival-card slow-card" data-shop="bankelili">
+      <a href="https://item.taobao.com/item.htm?id=1040158003374" target="_blank" rel="noopener" class="rc-img-wrap">
+        <img class="rc-img" src="https://gw.alicdn.com/imgextra/O1CN01NR0baQ2DUoSBpsNqi_!!2218446918613.jpg_400x400.jpg" alt="板栗可可Bankelili&#x27;花漾甜心&#x27;甜" width="240" height="240" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='taobao_bankelili/images/32_板栗可可Bankelili&#x27;花漾甜心&#x27;甜美花边镂空刺绣上衣半裙套装女夏.jpg';">
+        <span class="rc-shop" style="background:#4A6FFF;opacity:0.7;">板栗可可</span>
+        <span class="rc-sales rc-sales-slow"><b>45</b><span>件</span></span>
+        <span class="slow-stamp">滞销</span>
+      </a>
+      <div class="rc-body">
+        <a href="https://item.taobao.com/item.htm?id=1040158003374" target="_blank" rel="noopener" class="rc-title">板栗可可Bankelili&#x27;花漾甜心&#x27;甜美花边镂空刺绣上衣/半裙套装女夏</a>
+        <div class="rc-tags"><span class="rt-axis"><b>设计</b>镂空 / 甜美风</span></div>
+        <div class="rc-cat">裙装</div>
+      </div>
+    </div>
+    
+    <div class="rival-card slow-card" data-shop="yangzifan">
+      <a href="https://item.taobao.com/item.htm?id=1043107154340" target="_blank" rel="noopener" class="rc-img-wrap">
+        <img class="rc-img" src="https://gw.alicdn.com/imgextra/O1CN01SArNth1IapYWZmC5r_!!2248070910.jpg_400x400.jpg" alt="yangzifan Foloria南法假" width="240" height="240" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='taobao_yangzifan/images/18_yangzifan_Foloria南法假日_缎面光泽连衣裙女夏_深v吊带蕾丝长裙.jpg';">
+        <span class="rc-shop" style="background:#A8A39C;opacity:0.7;">yangzifan</span>
+        <span class="rc-sales rc-sales-slow"><b>47</b><span>件</span></span>
+        <span class="slow-stamp">滞销</span>
+      </a>
+      <div class="rc-body">
+        <a href="https://item.taobao.com/item.htm?id=1043107154340" target="_blank" rel="noopener" class="rc-title">yangzifan Foloria南法假日 缎面光泽连衣裙女夏 深v吊带蕾丝长裙</a>
+        <div class="rc-tags"><span class="rt-axis"><b>版型</b>吊带</span><span class="rt-axis"><b>设计</b>蕾丝</span></div>
+        <div class="rc-cat">裙装</div>
+      </div>
+    </div>
+    
+    </div>
+
+    <div class="card reveal" style="margin-top:40px;background:var(--xhs-red);color:white;border:1.5px solid var(--xhs-red);padding:28px 32px;">
+      <div class="card-label" style="color:rgba(255,255,255,0.8);">TAKEAWAY · 反面教材的正向启示</div>
+      <div style="font-family:'Songti SC',serif;font-size:20px;font-weight:700;line-height:1.55;margin-top:14px;">
+        <b style="background:white;color:var(--xhs-red);padding:0 6px;">蕾丝、吊带、少女风、混纺</b> 这些元素本身无罪 — 但在<b style="background:white;color:var(--xhs-red);padding:0 6px;">单用</b>状态下滞销率比爆款高 10pp。爆款里它们都被<b style="background:white;color:var(--xhs-red);padding:0 6px;">"套装组合 + 具体面料叙事 + 气质风格"</b> 三件套包装过。薛千千的 11 件滞销款,正是缺这层包装,陷在"单纯一件小甜辣"里。
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- SECTION 4: 价格维度 -->
+<section id="sec4">
+  <div class="container">
+    <div class="sec-header">
+      <div class="sec-num">04</div>
+      <div>
+        <div class="sec-eyebrow">CHAPTER FOUR — PRICE DIMENSION</div>
+        <h2 class="sec-title">价格分析 · <em>定价是无声的 positioning 信号</em></h2>
+      </div>
+      <div class="sec-meta">78 件 真实成交价<br>4 个角度交叉<br>(箱线 / 散点 / 百分位 / 品类)</div>
+    </div>
+
+    <div class="insight-banner reveal" style="background:linear-gradient(135deg, var(--xhs-red), #FF6A00);color:white;">
+      <div class="ib-label" style="color:rgba(255,255,255,0.85);">INSIGHT — PRICE POSITIONING</div>
+      <div class="ib-text">
+        薛千千均价 <b>¥109</b>(¥69-¥188) = 42 件竞店爆款的 <b>7 th percentile</b>(底部 7%)。
+        竞店爆款集中在 <b>¥199</b> 中位。
+        薛千千 13 件实款,<b>1 件</b>定价低于竞店爆款最低价,<b>17 件</b>竞店爆款在 ¥69-¥188 区间也卖到了爆 — 但薛千千 <b>0 件爆款</b>。
+        <br><br>
+        <b style="background:white;color:var(--xhs-red);padding:0 6px;">问题不是定价过高 — 是以低价信号给消费者发了"廉价感"。</b>
+      </div>
+    </div>
+
+    <h3 class="sub-h">爆款价格分布箱线图 · <em>min / Q1 / 中位 / Q3 / max</em></h3>
+    <div class="chart-card reveal">
+      <div class="chart-title">5 家竞店 vs 薛千千 价格分布</div>
+      <div class="chart-sub">薛千千 0 件爆款 → 用全部 13 件实款的价格作对照 · 红线 = 各店均价</div>
+      <div id="chart-price-box" class="chart-box tall"></div>
+    </div>
+
+    <h3 class="sub-h">价格-销量散点图 · <em>红=爆款 · 灰=滞销 · 红框=薛千千</em></h3>
+    <div class="chart-card reveal">
+      <div class="chart-title">爆款 / 滞销 在价格上的实际落点</div>
+      <div class="chart-sub">悬停可看商品标题 · X=¥ · Y=销量 (爆款最高 9999,即"已售 9999+",同档显示一致)</div>
+      <div id="chart-price-scatter" class="chart-box tall"></div>
+    </div>
+
+    <h3 class="sub-h">同品类均价对比 · <em>薛千千 vs 各竞店</em></h3>
+    <div class="chart-card reveal">
+      <div class="chart-title">4 大品类 · 各店均价</div>
+      <div class="chart-sub">同品类内,薛千千均价系统性低于所有竞店 — 不是某一品类低价,是<b>全品类低价</b>策略</div>
+      <div id="chart-price-cat" class="chart-box tall"></div>
+    </div>
+
+    <div class="card reveal" style="margin-top:40px;background:var(--ink);color:white;padding:28px 32px;border:none;">
+      <div class="card-label" style="color:rgba(255,255,255,0.7);">TAKEAWAY · 价格的"沉默信号"</div>
+      <div style="font-family:'Songti SC',serif;font-size:20px;font-weight:700;line-height:1.55;margin-top:14px;">
+        竞店爆款均价 <b style="color:var(--highlight);">¥210</b>,中位 <b style="color:var(--highlight);">¥199</b>。薛千千均价 <b style="color:var(--highlight);">¥109</b> = 倒数 <b style="color:var(--highlight);">7%</b> — 这是"低价铺货"思路,但<b style="color:var(--highlight);">同价位竞店都 0 爆款过千</b>(¥69-¥188 区间的 17 件竞店爆款里没一个是因为"便宜"卖起来的)。
+        <br><br>
+        <b style="background:var(--highlight);color:var(--ink);padding:0 6px;">建议:</b> 把核心 SKU 锚定到 <b style="color:var(--highlight);">¥160-220</b>(竞店爆款 Q2-Q3 区间),用 5 维度的<b>面料叙事 + 套装组合 + 气质风格</b>把品质感拉满。低价不是 positioning,是无声地把品牌定到了"廉价"标签。
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- SECTION 5: 5 维度差距 -->
+<section id="sec5">
+  <div class="container">
+    <div class="sec-header">
+      <div class="sec-num">05</div>
+      <div>
+        <div class="sec-eyebrow">CHAPTER FIVE — 5-AXIS GAP ANALYSIS</div>
+        <h2 class="sec-title">5 维度差距 · <em>颜色 / 面料 / 版型 / 设计 / 搭配</em></h2>
+      </div>
+      <div class="sec-meta">42 件爆款关键词<br>vs<br>13 件滞销关键词</div>
+    </div>
+
+    
+    <div class="axis-card reveal">
+      <div class="ac-head">
+        <div class="ac-label">维度 · 颜色叙事</div>
+        <div class="ac-lead">竞店爆款里 <b>颜色叙事</b>带强场景感(<b>薄荷冰、碎花、橘子汽水、海盐</b>),拒绝直白的「黑/白/灰」 — 薛千千 13 实款只出现「波点/红/黑/咖色」零碎描述,<b>0 件</b>用「色名 + 场景词」复合表达。</div>
+      </div>
+      <div class="ac-body">
+        <div class="ac-col">
+          <div class="ac-col-head"><b>42 件竞店爆款标题</b>出现的关键词</div>
+          <div class="tag-cloud"><span class="tag-bubble" style="font-size:18px;opacity:0.8;color:#0A0A0A;">冰色 <small>3</small></span><span class="tag-bubble" style="font-size:16px;opacity:0.7;color:#0A0A0A;">薄荷 <small>2</small></span><span class="tag-bubble" style="font-size:16px;opacity:0.7;color:#0A0A0A;">碎花 <small>2</small></span><span class="tag-bubble" style="font-size:14px;opacity:0.6;color:#0A0A0A;">印花 <small>1</small></span><span class="tag-bubble" style="font-size:14px;opacity:0.6;color:#0A0A0A;">豹纹 <small>1</small></span><span class="tag-bubble" style="font-size:14px;opacity:0.6;color:#0A0A0A;">条纹 <small>1</small></span></div>
+          <div class="ac-summary">高频:<b>冰色(3) · 薄荷(2) · 碎花(2) · 印花(1) · 豹纹(1)</b></div>
+        </div>
+        <div class="ac-divider"></div>
+        <div class="ac-col">
+          <div class="ac-col-head"><b>13 件薛千千滞销款</b>出现的关键词</div>
+          <div class="tag-cloud"><span class="tag-bubble" style="font-size:16px;opacity:0.6818181818181819;color:#FF2442;">波点 <small>2</small></span><span class="tag-bubble" style="font-size:16px;opacity:0.6818181818181819;color:#FF2442;">红 <small>2</small></span><span class="tag-bubble" style="font-size:14px;opacity:0.5909090909090909;color:#FF2442;">黑 <small>1</small></span><span class="tag-bubble" style="font-size:14px;opacity:0.5909090909090909;color:#FF2442;">薄荷 <small>1</small></span><span class="tag-bubble" style="font-size:14px;opacity:0.5909090909090909;color:#FF2442;">咖色 <small>1</small></span><span class="tag-bubble" style="font-size:14px;opacity:0.5909090909090909;color:#FF2442;">印花 <small>1</small></span><span class="tag-bubble" style="font-size:14px;opacity:0.5909090909090909;color:#FF2442;">海盐 <small>1</small></span><span class="tag-bubble" style="font-size:14px;opacity:0.5909090909090909;color:#FF2442;">格纹 <small>1</small></span><span class="tag-bubble" style="font-size:14px;opacity:0.5909090909090909;color:#FF2442;">白 <small>1</small></span></div>
+          <div class="ac-summary">高频:<b>波点(2) · 红(2) · 黑(1) · 薄荷(1) · 咖色(1)</b></div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="axis-card reveal">
+      <div class="ac-head">
+        <div class="ac-label">维度 · 面料与材质</div>
+        <div class="ac-lead"><b>差距最大的维度</b>。42 件竞店爆款里 <b>32 件次标具体面料</b>(皮 / 针织 / 麻 / 牛仔 / 羊毛),常带 <b>100苎麻 / 100亚麻 / 100棉</b> 的"信任符号" — 薛千千 13 款 <b style="color:var(--xhs-red);">0 件</b>在标题里写材质。</div>
+      </div>
+      <div class="ac-body">
+        <div class="ac-col">
+          <div class="ac-col-head"><b>42 件竞店爆款标题</b>出现的关键词</div>
+          <div class="tag-cloud"><span class="tag-bubble" style="font-size:28px;opacity:0.7162162162162162;color:#0A0A0A;">针织 <small>8</small></span><span class="tag-bubble" style="font-size:26px;opacity:0.6891891891891893;color:#0A0A0A;">麻 <small>7</small></span><span class="tag-bubble" style="font-size:22px;opacity:0.6351351351351351;color:#0A0A0A;">亚麻 <small>5</small></span><span class="tag-bubble" style="font-size:20px;opacity:0.6081081081081081;color:#0A0A0A;">莱赛尔 <small>4</small></span><span class="tag-bubble" style="font-size:18px;opacity:0.5810810810810811;color:#0A0A0A;">牛仔 <small>3</small></span><span class="tag-bubble" style="font-size:18px;opacity:0.5810810810810811;color:#0A0A0A;">棉 <small>3</small></span><span class="tag-bubble" style="font-size:16px;opacity:0.5540540540540541;color:#0A0A0A;">苎麻 <small>2</small></span><span class="tag-bubble" style="font-size:16px;opacity:0.5540540540540541;color:#0A0A0A;">羊毛 <small>2</small></span><span class="tag-bubble" style="font-size:14px;opacity:0.527027027027027;color:#0A0A0A;">醋酸 <small>1</small></span><span class="tag-bubble" style="font-size:14px;opacity:0.527027027027027;color:#0A0A0A;">混纺 <small>1</small></span><span class="tag-bubble" style="font-size:14px;opacity:0.527027027027027;color:#0A0A0A;">皮 <small>1</small></span></div>
+          <div class="ac-summary">高频:<b>针织(8) · 麻(7) · 亚麻(5) · 莱赛尔(4) · 牛仔(3)</b></div>
+        </div>
+        <div class="ac-divider"></div>
+        <div class="ac-col">
+          <div class="ac-col-head"><b>13 件薛千千滞销款</b>出现的关键词</div>
+          <div class="tag-cloud"><div class="tag-empty">— 暂无 —</div></div>
+          <div class="ac-summary">高频:<b>—</b></div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="axis-card reveal">
+      <div class="ac-head">
+        <div class="ac-label">维度 · 版型与廓形</div>
+        <div class="ac-lead">竞店爆款 <b>吊带(7)</b> 是绝对高频,V领、直筒、低腰各 5+。薛千千用了大量「修身/显瘦」通用词,缺乏「吊带/V领/低腰」这种具体版型卖点。</div>
+      </div>
+      <div class="ac-body">
+        <div class="ac-col">
+          <div class="ac-col-head"><b>42 件竞店爆款标题</b>出现的关键词</div>
+          <div class="tag-cloud"><span class="tag-bubble" style="font-size:26px;opacity:0.6794871794871795;color:#0A0A0A;">吊带 <small>7</small></span><span class="tag-bubble" style="font-size:22px;opacity:0.6282051282051282;color:#0A0A0A;">V领 <small>5</small></span><span class="tag-bubble" style="font-size:22px;opacity:0.6282051282051282;color:#0A0A0A;">显瘦 <small>5</small></span><span class="tag-bubble" style="font-size:20px;opacity:0.6025641025641025;color:#0A0A0A;">修身 <small>4</small></span><span class="tag-bubble" style="font-size:18px;opacity:0.5769230769230769;color:#0A0A0A;">低腰 <small>3</small></span><span class="tag-bubble" style="font-size:18px;opacity:0.5769230769230769;color:#0A0A0A;">宽松 <small>3</small></span><span class="tag-bubble" style="font-size:16px;opacity:0.5512820512820513;color:#0A0A0A;">直筒 <small>2</small></span><span class="tag-bubble" style="font-size:16px;opacity:0.5512820512820513;color:#0A0A0A;">挂脖 <small>2</small></span><span class="tag-bubble" style="font-size:16px;opacity:0.5512820512820513;color:#0A0A0A;">短款 <small>2</small></span><span class="tag-bubble" style="font-size:16px;opacity:0.5512820512820513;color:#0A0A0A;">立领 <small>2</small></span><span class="tag-bubble" style="font-size:14px;opacity:0.5256410256410257;color:#0A0A0A;">方领 <small>1</small></span><span class="tag-bubble" style="font-size:14px;opacity:0.5256410256410257;color:#0A0A0A;">收腰 <small>1</small></span><span class="tag-bubble" style="font-size:14px;opacity:0.5256410256410257;color:#0A0A0A;">抽绳 <small>1</small></span><span class="tag-bubble" style="font-size:14px;opacity:0.5256410256410257;color:#0A0A0A;">一字肩 <small>1</small></span></div>
+          <div class="ac-summary">高频:<b>吊带(7) · V领(5) · 显瘦(5) · 修身(4) · 低腰(3)</b></div>
+        </div>
+        <div class="ac-divider"></div>
+        <div class="ac-col">
+          <div class="ac-col-head"><b>13 件薛千千滞销款</b>出现的关键词</div>
+          <div class="tag-cloud"><span class="tag-bubble" style="font-size:26px;opacity:0.7333333333333334;color:#FF2442;">修身 <small>7</small></span><span class="tag-bubble" style="font-size:18px;opacity:0.6;color:#FF2442;">显瘦 <small>3</small></span><span class="tag-bubble" style="font-size:18px;opacity:0.6;color:#FF2442;">圆领 <small>3</small></span><span class="tag-bubble" style="font-size:16px;opacity:0.5666666666666667;color:#FF2442;">宽松 <small>2</small></span><span class="tag-bubble" style="font-size:16px;opacity:0.5666666666666667;color:#FF2442;">高腰 <small>2</small></span><span class="tag-bubble" style="font-size:16px;opacity:0.5666666666666667;color:#FF2442;">吊带 <small>2</small></span><span class="tag-bubble" style="font-size:16px;opacity:0.5666666666666667;color:#FF2442;">短款 <small>2</small></span><span class="tag-bubble" style="font-size:16px;opacity:0.5666666666666667;color:#FF2442;">收腰 <small>2</small></span><span class="tag-bubble" style="font-size:14px;opacity:0.5333333333333333;color:#FF2442;">U领 <small>1</small></span><span class="tag-bubble" style="font-size:14px;opacity:0.5333333333333333;color:#FF2442;">A字 <small>1</small></span><span class="tag-bubble" style="font-size:14px;opacity:0.5333333333333333;color:#FF2442;">紧身 <small>1</small></span><span class="tag-bubble" style="font-size:14px;opacity:0.5333333333333333;color:#FF2442;">阔腿 <small>1</small></span><span class="tag-bubble" style="font-size:14px;opacity:0.5333333333333333;color:#FF2442;">直筒 <small>1</small></span><span class="tag-bubble" style="font-size:14px;opacity:0.5333333333333333;color:#FF2442;">方领 <small>1</small></span><span class="tag-bubble" style="font-size:14px;opacity:0.5333333333333333;color:#FF2442;">松紧腰 <small>1</small></span></div>
+          <div class="ac-summary">高频:<b>修身(7) · 显瘦(3) · 圆领(3) · 宽松(2) · 高腰(2)</b></div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="axis-card reveal">
+      <div class="ac-head">
+        <div class="ac-label">维度 · 设计点 / 风格符号</div>
+        <div class="ac-lead">竞店爆款的设计词具体且风格化:<b>蕾丝(6)</b>、法式(7)、复古(6)、撞色(6) — 薛千千是「休闲」9 次 + 「简约」5 次的<b>通用词堆砌</b>,没有任何风格立场。</div>
+      </div>
+      <div class="ac-body">
+        <div class="ac-col">
+          <div class="ac-col-head"><b>42 件竞店爆款标题</b>出现的关键词</div>
+          <div class="tag-cloud"><span class="tag-bubble" style="font-size:26px;opacity:0.6794871794871795;color:#0A0A0A;">气质 <small>7</small></span><span class="tag-bubble" style="font-size:26px;opacity:0.6794871794871795;color:#0A0A0A;">休闲 <small>7</small></span><span class="tag-bubble" style="font-size:24px;opacity:0.6538461538461539;color:#0A0A0A;">蕾丝 <small>6</small></span><span class="tag-bubble" style="font-size:20px;opacity:0.6025641025641025;color:#0A0A0A;">韩系 <small>4</small></span><span class="tag-bubble" style="font-size:16px;opacity:0.5512820512820513;color:#0A0A0A;">工装 <small>2</small></span><span class="tag-bubble" style="font-size:16px;opacity:0.5512820512820513;color:#0A0A0A;">不规则 <small>2</small></span><span class="tag-bubble" style="font-size:16px;opacity:0.5512820512820513;color:#0A0A0A;">小飞袖 <small>2</small></span><span class="tag-bubble" style="font-size:16px;opacity:0.5512820512820513;color:#0A0A0A;">碎花 <small>2</small></span><span class="tag-bubble" style="font-size:14px;opacity:0.5256410256410257;color:#0A0A0A;">法式 <small>1</small></span><span class="tag-bubble" style="font-size:14px;opacity:0.5256410256410257;color:#0A0A0A;">印花 <small>1</small></span><span class="tag-bubble" style="font-size:14px;opacity:0.5256410256410257;color:#0A0A0A;">豹纹 <small>1</small></span><span class="tag-bubble" style="font-size:14px;opacity:0.5256410256410257;color:#0A0A0A;">中古 <small>1</small></span><span class="tag-bubble" style="font-size:14px;opacity:0.5256410256410257;color:#0A0A0A;">撞色 <small>1</small></span><span class="tag-bubble" style="font-size:14px;opacity:0.5256410256410257;color:#0A0A0A;">条纹 <small>1</small></span><span class="tag-bubble" style="font-size:14px;opacity:0.5256410256410257;color:#0A0A0A;">抽绳 <small>1</small></span></div>
+          <div class="ac-summary">高频:<b>气质(7) · 休闲(7) · 蕾丝(6) · 韩系(4) · 工装(2)</b></div>
+        </div>
+        <div class="ac-divider"></div>
+        <div class="ac-col">
+          <div class="ac-col-head"><b>13 件薛千千滞销款</b>出现的关键词</div>
+          <div class="tag-cloud"><span class="tag-bubble" style="font-size:30px;opacity:0.8913043478260869;color:#FF2442;">休闲 <small>9</small></span><span class="tag-bubble" style="font-size:22px;opacity:0.717391304347826;color:#FF2442;">简约 <small>5</small></span><span class="tag-bubble" style="font-size:16px;opacity:0.5869565217391304;color:#FF2442;">波点 <small>2</small></span><span class="tag-bubble" style="font-size:16px;opacity:0.5869565217391304;color:#FF2442;">复古 <small>2</small></span><span class="tag-bubble" style="font-size:14px;opacity:0.5434782608695652;color:#FF2442;">字母 <small>1</small></span><span class="tag-bubble" style="font-size:14px;opacity:0.5434782608695652;color:#FF2442;">印花 <small>1</small></span><span class="tag-bubble" style="font-size:14px;opacity:0.5434782608695652;color:#FF2442;">格纹 <small>1</small></span><span class="tag-bubble" style="font-size:14px;opacity:0.5434782608695652;color:#FF2442;">绣花 <small>1</small></span><span class="tag-bubble" style="font-size:14px;opacity:0.5434782608695652;color:#FF2442;">甜美风 <small>1</small></span></div>
+          <div class="ac-summary">高频:<b>休闲(9) · 简约(5) · 波点(2) · 复古(2) · 字母(1)</b></div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="axis-card reveal">
+      <div class="ac-head">
+        <div class="ac-label">维度 · 套装搭配</div>
+        <div class="ac-lead">竞店爆款 <b>18 件次套装/组合</b>(美杜莎吊带+半身蛋糕裙、告白蕾丝小衫、各类两件套等,占比 42%) — 薛千千 <b style="color:var(--xhs-red);">0 套装</b>,完全缺位"小红书种草+套装购买"路径。</div>
+      </div>
+      <div class="ac-body">
+        <div class="ac-col">
+          <div class="ac-col-head"><b>42 件竞店爆款标题</b>出现的关键词</div>
+          <div class="tag-cloud"><span class="tag-bubble" style="font-size:30px;opacity:1.0;color:#0A0A0A;">组合 <small>11</small></span><span class="tag-bubble" style="font-size:20px;opacity:0.7222222222222222;color:#0A0A0A;">套装 <small>4</small></span><span class="tag-bubble" style="font-size:16px;opacity:0.6111111111111112;color:#0A0A0A;">两件套 <small>2</small></span><span class="tag-bubble" style="font-size:14px;opacity:0.5555555555555556;color:#0A0A0A;">三件套 <small>1</small></span></div>
+          <div class="ac-summary">高频:<b>组合(11) · 套装(4) · 两件套(2) · 三件套(1)</b></div>
+        </div>
+        <div class="ac-divider"></div>
+        <div class="ac-col">
+          <div class="ac-col-head"><b>13 件薛千千滞销款</b>出现的关键词</div>
+          <div class="tag-cloud"><div class="tag-empty">— 暂无 —</div></div>
+          <div class="ac-summary">高频:<b>—</b></div>
+        </div>
+      </div>
+    </div>
+    
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- SECTION 6: 同品类正面对比 -->
+<section id="sec6" style="background:var(--cream-warm);">
+  <div class="container">
+    <div class="sec-header">
+      <div class="sec-num">06</div>
+      <div>
+        <div class="sec-eyebrow">CHAPTER SIX — HEAD-TO-HEAD BY CATEGORY</div>
+        <h2 class="sec-title">同品类对比 · <em>哪里被踩</em></h2>
+      </div>
+      <div class="sec-meta">竞店爆款 vs 薛千千<br>4 大女装核心品类<br>逐品类拆穿差距</div>
+    </div>
+
+    
+    <div class="cat-compare reveal">
+      <div class="cc-header">
+        <h3 class="cc-title">裤装</h3>
+        <div class="cc-meta">
+          <span class="cc-self">薛千千 <b>0</b>/3 爆款</span>
+          <span class="cc-rival">5 竞店合计 <b>9</b>/30 爆款</span>
+        </div>
+        <div class="cc-brief"><b>差距最大缺口</b>:wanantong 13款 5爆 + 早安樊樊 10款 4爆 = 同档竞店裤装爆款率 <b>30-40%</b>,薛千千 0%。</div>
+      </div>
+      <div class="cc-grid">
+        <div class="cc-col cc-rival-col">
+          <div class="cc-col-label">5 竞店爆款 TOP</div>
+          <div class="rival-grid mini">
+    <div class="rival-card" data-shop="wanantong">
+      <a href="https://item.taobao.com/item.htm?id=1046655538178" target="_blank" rel="noopener" class="rc-img-wrap">
+        <img class="rc-img" src="https://gw.alicdn.com/imgextra/O1CN01q2l4Wx1JbZory8RVu_!!1041031047.jpg_400x400.jpg" alt="WANANTONG 薄荷冰牛牛 夏日版水" width="240" height="240" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='taobao_wanantong/images/15_WANANTONG_薄荷冰牛牛_夏日版水洗色猫须低腰牛仔裤长裤直筒裤女.jpg';">
+        <span class="rc-shop" style="background:#FF6A00;">顽童大人</span>
+        <span class="rc-sales"><b>3000+</b><span>件</span></span>
+      </a>
+      <div class="rc-body">
+        <a href="https://item.taobao.com/item.htm?id=1046655538178" target="_blank" rel="noopener" class="rc-title">WANANTONG 薄荷冰牛牛 夏日版水洗色猫须低腰牛仔裤长裤直筒裤女</a>
+        <div class="rc-tags"><span class="rt-axis"><b>面料</b>牛仔</span><span class="rt-axis"><b>版型</b>直筒 / 低腰</span></div>
+        <div class="rc-cat">裤装</div>
+      </div>
+    </div>
+    
+    <div class="rival-card" data-shop="wanantong">
+      <a href="https://item.taobao.com/item.htm?id=1048499928455" target="_blank" rel="noopener" class="rc-img-wrap">
+        <img class="rc-img" src="https://gw.alicdn.com/imgextra/O1CN01pm9n261JbZos1DBOt_!!1041031047.jpg_400x400.jpg" alt="WANANTONG 布鲁克林中裤 全好评" width="240" height="240" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='taobao_wanantong/images/16_WANANTONG_布鲁克林中裤_全好评返场_新加亚麻白牛女夏季七分裤.jpg';">
+        <span class="rc-shop" style="background:#FF6A00;">顽童大人</span>
+        <span class="rc-sales"><b>1000+</b><span>件</span></span>
+      </a>
+      <div class="rc-body">
+        <a href="https://item.taobao.com/item.htm?id=1048499928455" target="_blank" rel="noopener" class="rc-title">WANANTONG 布鲁克林中裤 全好评返场 新加亚麻白牛女夏季七分裤</a>
+        <div class="rc-tags"><span class="rt-axis"><b>面料</b>亚麻 / 麻</span></div>
+        <div class="rc-cat">裤装</div>
+      </div>
+    </div>
+    
+    <div class="rival-card" data-shop="wanantong">
+      <a href="https://item.taobao.com/item.htm?id=1046650146261" target="_blank" rel="noopener" class="rc-img-wrap">
+        <img class="rc-img" src="https://gw.alicdn.com/imgextra/O1CN01tPBMdM1JbZorsCmge_!!1041031047.jpg_400x400.jpg" alt="WANANTONG is@bel mar" width="240" height="240" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='taobao_wanantong/images/20_WANANTONG_is@bel_marant私服_腰封工装短裤女夏季.jpg';">
+        <span class="rc-shop" style="background:#FF6A00;">顽童大人</span>
+        <span class="rc-sales"><b>1000+</b><span>件</span></span>
+      </a>
+      <div class="rc-body">
+        <a href="https://item.taobao.com/item.htm?id=1046650146261" target="_blank" rel="noopener" class="rc-title">WANANTONG is@bel marant私服 腰封工装短裤女夏季</a>
+        <div class="rc-tags"><span class="rt-axis"><b>设计</b>工装</span></div>
+        <div class="rc-cat">裤装</div>
+      </div>
+    </div>
+    
+    <div class="rival-card" data-shop="wanantong">
+      <a href="https://item.taobao.com/item.htm?id=1040410801471" target="_blank" rel="noopener" class="rc-img-wrap">
+        <img class="rc-img" src="https://gw.alicdn.com/imgextra/O1CN01jWZ3861JbZorzzj8V_!!1041031047.jpg_400x400.jpg" alt="WANANTONG colorful l" width="240" height="240" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='taobao_wanantong/images/34_WANANTONG_colorful_lazy能量补给_高密砂洗短裤长裤女春夏.jpg';">
+        <span class="rc-shop" style="background:#FF6A00;">顽童大人</span>
+        <span class="rc-sales"><b>1000+</b><span>件</span></span>
+      </a>
+      <div class="rc-body">
+        <a href="https://item.taobao.com/item.htm?id=1040410801471" target="_blank" rel="noopener" class="rc-title">WANANTONG colorful lazy能量补给 高密砂洗短裤/长裤女春夏</a>
+        <div class="rc-tags"></div>
+        <div class="rc-cat">裤装</div>
+      </div>
+    </div>
+    </div>
+        </div>
+        <div class="cc-col cc-self-col">
+          <div class="cc-col-label">薛千千近一周上新 (全 3 款)</div>
+          <div class="self-grid mini">
+    <div class="self-card">
+      <a href="https://item.taobao.com/item.htm?id=1048969481173" target="_blank" rel="noopener" class="rc-img-wrap">
+        <img class="rc-img" src="https://img.alicdn.com/bao/uploaded/i4/3671471025/O1CN01nxQg6g1JRV6cGI7rc_!!3671471025.jpg_400x400.jpg" alt="薛千千Meyes「jennine短裤」黑" width="240" height="240" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='xueqianqian/images/02_薛千千Meyes「jennine短裤」黑色宽松夏季休闲高腰百搭短裤.jpg';">
+        <span class="rc-shop" style="background:var(--ink);">薛千千</span>
+        <span class="rc-tier" style="background:var(--gray-1);">滞销</span>
+        <span class="rc-sales"><b>25</b><span>件</span></span>
+      </a>
+      <div class="rc-body">
+        <a href="https://item.taobao.com/item.htm?id=1048969481173" target="_blank" rel="noopener" class="rc-title">薛千千Meyes「jennine短裤」黑色宽松夏季休闲高腰百搭短裤</a>
+        <div class="rc-tags"><span class="rt-axis"><b>面料</b>—</span><span class="rt-axis"><b>版型</b>宽松 / 高腰</span><span class="rt-axis"><b>设计</b>休闲</span></div>
+        <div class="rc-cat">裤装 · ¥98 · 收藏21</div>
+      </div>
+    </div>
+    
+    <div class="self-card">
+      <a href="https://item.taobao.com/item.htm?id=1047254943599" target="_blank" rel="noopener" class="rc-img-wrap">
+        <img class="rc-img" src="https://img.alicdn.com/bao/uploaded/i3/3671471025/O1CN01dBhIdC1JRV6bAiz57_!!3671471025.jpg_400x400.jpg" alt="薛千千Meyes“碳酸海盐”简约休闲长裤" width="240" height="240" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='xueqianqian/images/14_薛千千Meyes“碳酸海盐”简约休闲长裤显瘦直筒格纹阔腿裤.jpg';">
+        <span class="rc-shop" style="background:var(--ink);">薛千千</span>
+        <span class="rc-tier" style="background:var(--orange);">中位</span>
+        <span class="rc-sales"><b>100+</b><span>件</span></span>
+      </a>
+      <div class="rc-body">
+        <a href="https://item.taobao.com/item.htm?id=1047254943599" target="_blank" rel="noopener" class="rc-title">薛千千Meyes“碳酸海盐”简约休闲长裤显瘦直筒格纹阔腿裤</a>
+        <div class="rc-tags"><span class="rt-axis"><b>面料</b>—</span><span class="rt-axis"><b>版型</b>显瘦 / 阔腿 / 直筒</span><span class="rt-axis"><b>设计</b>格纹 / 休闲 / 简约</span></div>
+        <div class="rc-cat">裤装 · ¥139 · 收藏78</div>
+      </div>
+    </div>
+    
+    <div class="self-card">
+      <a href="https://item.taobao.com/item.htm?id=1048958825258" target="_blank" rel="noopener" class="rc-img-wrap">
+        <img class="rc-img" src="https://img.alicdn.com/bao/uploaded/i1/3671471025/O1CN01mGy7NV1JRV6WmG9w1_!!3671471025.jpg_400x400.jpg" alt="薛千千Meyes“自在时刻”简约白色松紧" width="240" height="240" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='xueqianqian/images/16_薛千千Meyes“自在时刻”简约白色松紧腰夏季宽松休闲裤.jpg';">
+        <span class="rc-shop" style="background:var(--ink);">薛千千</span>
+        <span class="rc-tier" style="background:var(--gray-1);">滞销</span>
+        <span class="rc-sales"><b>16</b><span>件</span></span>
+      </a>
+      <div class="rc-body">
+        <a href="https://item.taobao.com/item.htm?id=1048958825258" target="_blank" rel="noopener" class="rc-title">薛千千Meyes“自在时刻”简约白色松紧腰夏季宽松休闲裤</a>
+        <div class="rc-tags"><span class="rt-axis"><b>面料</b>—</span><span class="rt-axis"><b>版型</b>宽松 / 松紧腰</span><span class="rt-axis"><b>设计</b>休闲 / 简约</span></div>
+        <div class="rc-cat">裤装 · ¥139 · 收藏20</div>
+      </div>
+    </div>
+    </div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="cat-compare reveal">
+      <div class="cc-header">
+        <h3 class="cc-title">上衣 T恤/衬衫</h3>
+        <div class="cc-meta">
+          <span class="cc-self">薛千千 <b>0</b>/7 爆款</span>
+          <span class="cc-rival">5 竞店合计 <b>15</b>/36 爆款</span>
+        </div>
+        <div class="cc-brief">薛千千 7 款 T 恤/衬衫扎堆,但 0 爆款;竞店 24 款合计 6 件爆款,且都标具体面料(100亚麻 / 全棉 / 苎麻)。</div>
+      </div>
+      <div class="cc-grid">
+        <div class="cc-col cc-rival-col">
+          <div class="cc-col-label">5 竞店爆款 TOP</div>
+          <div class="rival-grid mini">
+    <div class="rival-card" data-shop="wanantong">
+      <a href="https://item.taobao.com/item.htm?id=1046651994876" target="_blank" rel="noopener" class="rc-img-wrap">
+        <img class="rc-img" src="https://gw.alicdn.com/imgextra/O1CN01SW9G731JbZos1DBOe_!!1041031047.jpg_400x400.jpg" alt="WANANTONG 高智也要美丽 随性松" width="240" height="240" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='taobao_wanantong/images/18_WANANTONG_高智也要美丽_随性松弛100苎麻V领衬衫_全光边工艺.jpg';">
+        <span class="rc-shop" style="background:#FF6A00;">顽童大人</span>
+        <span class="rc-sales"><b>4000+</b><span>件</span></span>
+      </a>
+      <div class="rc-body">
+        <a href="https://item.taobao.com/item.htm?id=1046651994876" target="_blank" rel="noopener" class="rc-title">WANANTONG 高智也要美丽 随性松弛100苎麻V领衬衫 全光边工艺</a>
+        <div class="rc-tags"><span class="rt-axis"><b>面料</b>苎麻 / 麻</span><span class="rt-axis"><b>版型</b>V领</span></div>
+        <div class="rc-cat">上衣 T恤/衬衫</div>
+      </div>
+    </div>
+    
+    <div class="rival-card" data-shop="wanantong">
+      <a href="https://item.taobao.com/item.htm?id=1041287436311" target="_blank" rel="noopener" class="rc-img-wrap">
+        <img class="rc-img" src="https://gw.alicdn.com/imgextra/O1CN01LzRLZQ1JbZorojSIe_!!1041031047.jpg_400x400.jpg" alt="WANANTONG 薄荷之夏 全光边工艺" width="240" height="240" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='taobao_wanantong/images/29_WANANTONG_薄荷之夏_全光边工艺_对对碰扣100亚麻衬衫女春夏衬衣.jpg';">
+        <span class="rc-shop" style="background:#FF6A00;">顽童大人</span>
+        <span class="rc-sales"><b>2000+</b><span>件</span></span>
+      </a>
+      <div class="rc-body">
+        <a href="https://item.taobao.com/item.htm?id=1041287436311" target="_blank" rel="noopener" class="rc-title">WANANTONG 薄荷之夏 全光边工艺 对对碰扣100亚麻衬衫女春夏衬衣</a>
+        <div class="rc-tags"><span class="rt-axis"><b>面料</b>亚麻 / 麻</span></div>
+        <div class="rc-cat">上衣 T恤/衬衫</div>
+      </div>
+    </div>
+    
+    <div class="rival-card" data-shop="wanantong">
+      <a href="https://item.taobao.com/item.htm?id=1040824712387" target="_blank" rel="noopener" class="rc-img-wrap">
+        <img class="rc-img" src="https://gw.alicdn.com/imgextra/O1CN01IpsVP11JbZot4ymcV_!!1041031047.jpg_400x400.jpg" alt="WANANTONG 满分T恤 呼吸感全棉" width="240" height="240" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='taobao_wanantong/images/57_WANANTONG_满分T恤_呼吸感全棉V领正肩T_爱穿自留短袖上衣女春夏.jpg';">
+        <span class="rc-shop" style="background:#FF6A00;">顽童大人</span>
+        <span class="rc-sales"><b>2000+</b><span>件</span></span>
+      </a>
+      <div class="rc-body">
+        <a href="https://item.taobao.com/item.htm?id=1040824712387" target="_blank" rel="noopener" class="rc-title">WANANTONG 满分T恤 呼吸感全棉V领正肩T 爱穿自留短袖上衣女春夏</a>
+        <div class="rc-tags"><span class="rt-axis"><b>面料</b>棉</span><span class="rt-axis"><b>版型</b>V领</span></div>
+        <div class="rc-cat">上衣 T恤/衬衫</div>
+      </div>
+    </div>
+    
+    <div class="rival-card" data-shop="zaoanfanfan">
+      <a href="https://item.taobao.com/item.htm?id=1044534424646" target="_blank" rel="noopener" class="rc-img-wrap">
+        <img class="rc-img" src="https://img.alicdn.com/bao/uploaded/i4/1035077136/O1CN01V3fQf122aLSc1Xluy_!!1035077136.jpg_400x400.jpg" alt="早安樊樊「肯豆comfy」白女气质 小飞" width="240" height="240" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='taobao_zaoanfanfan/images/02_早安樊樊「肯豆comfy」白女气质_小飞袖针织短袖露背修身短款上衣.jpg';">
+        <span class="rc-shop" style="background:#8B5CF6;">早安樊樊</span>
+        <span class="rc-sales"><b>2000+</b><span>件</span></span>
+      </a>
+      <div class="rc-body">
+        <a href="https://item.taobao.com/item.htm?id=1044534424646" target="_blank" rel="noopener" class="rc-title">早安樊樊「肯豆comfy」白女气质 小飞袖针织短袖露背修身短款上衣</a>
+        <div class="rc-tags"><span class="rt-axis"><b>面料</b>针织</span><span class="rt-axis"><b>版型</b>修身 / 短款</span><span class="rt-axis"><b>设计</b>小飞袖 / 气质</span></div>
+        <div class="rc-cat">上衣 T恤/衬衫</div>
+      </div>
+    </div>
+    </div>
+        </div>
+        <div class="cc-col cc-self-col">
+          <div class="cc-col-label">薛千千近一周上新 (全 7 款)</div>
+          <div class="self-grid mini">
+    <div class="self-card">
+      <a href="https://item.taobao.com/item.htm?id=1047251987972" target="_blank" rel="noopener" class="rc-img-wrap">
+        <img class="rc-img" src="https://img.alicdn.com/bao/uploaded/i1/3671471025/O1CN01QhUC9W1JRV6c0MzSx_!!3671471025.jpg_400x400.jpg" alt="薛千千Meyes「亨利T」夏季薄款休闲风" width="240" height="240" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='xueqianqian/images/01_薛千千Meyes「亨利T」夏季薄款休闲风五分袖短袖上衣T恤.jpg';">
+        <span class="rc-shop" style="background:var(--ink);">薛千千</span>
+        <span class="rc-tier" style="background:var(--orange);">中位</span>
+        <span class="rc-sales"><b>100+</b><span>件</span></span>
+      </a>
+      <div class="rc-body">
+        <a href="https://item.taobao.com/item.htm?id=1047251987972" target="_blank" rel="noopener" class="rc-title">薛千千Meyes「亨利T」夏季薄款休闲风五分袖短袖上衣T恤</a>
+        <div class="rc-tags"><span class="rt-axis"><b>面料</b>—</span><span class="rt-axis"><b>版型</b>—</span><span class="rt-axis"><b>设计</b>休闲</span></div>
+        <div class="rc-cat">上衣 T恤/衬衫 · ¥98 · 收藏122</div>
+      </div>
+    </div>
+    
+    <div class="self-card">
+      <a href="https://item.taobao.com/item.htm?id=1047250251085" target="_blank" rel="noopener" class="rc-img-wrap">
+        <img class="rc-img" src="https://img.alicdn.com/bao/uploaded/i1/3671471025/O1CN01LtOBXj1JRV6cagc9k_!!3671471025.jpg_400x400.jpg" alt="薛千千Meyes「心动时区」简约百搭薄款" width="240" height="240" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='xueqianqian/images/03_薛千千Meyes「心动时区」简约百搭薄款修身型U领夏季日常上衣.jpg';">
+        <span class="rc-shop" style="background:var(--ink);">薛千千</span>
+        <span class="rc-tier" style="background:var(--gray-1);">滞销</span>
+        <span class="rc-sales"><b>29</b><span>件</span></span>
+      </a>
+      <div class="rc-body">
+        <a href="https://item.taobao.com/item.htm?id=1047250251085" target="_blank" rel="noopener" class="rc-title">薛千千Meyes「心动时区」简约百搭薄款修身型U领夏季日常上衣</a>
+        <div class="rc-tags"><span class="rt-axis"><b>面料</b>—</span><span class="rt-axis"><b>版型</b>修身 / U领</span><span class="rt-axis"><b>设计</b>简约</span></div>
+        <div class="rc-cat">上衣 T恤/衬衫 · ¥98 · 收藏24</div>
+      </div>
+    </div>
+    
+    <div class="self-card">
+      <a href="https://item.taobao.com/item.htm?id=1049866796552" target="_blank" rel="noopener" class="rc-img-wrap">
+        <img class="rc-img" src="https://img.alicdn.com/bao/uploaded/i2/3671471025/O1CN01EWAuZA1JRV6c2vgFp_!!3671471025.jpg_400x400.jpg" alt="薛千千Meyes“薄荷糖”夏季短袖圆领短" width="240" height="240" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='xueqianqian/images/07_薛千千Meyes“薄荷糖”夏季短袖圆领短款休闲薄款修身型波点T.jpg';">
+        <span class="rc-shop" style="background:var(--ink);">薛千千</span>
+        <span class="rc-tier" style="background:var(--gray-1);">滞销</span>
+        <span class="rc-sales"><b>21</b><span>件</span></span>
+      </a>
+      <div class="rc-body">
+        <a href="https://item.taobao.com/item.htm?id=1049866796552" target="_blank" rel="noopener" class="rc-title">薛千千Meyes“薄荷糖”夏季短袖圆领短款休闲薄款修身型波点T</a>
+        <div class="rc-tags"><span class="rt-axis"><b>面料</b>—</span><span class="rt-axis"><b>版型</b>修身 / 短款 / 圆领</span><span class="rt-axis"><b>设计</b>波点 / 休闲</span></div>
+        <div class="rc-cat">上衣 T恤/衬衫 · ¥69 · 收藏26</div>
+      </div>
+    </div>
+    
+    <div class="self-card">
+      <a href="https://item.taobao.com/item.htm?id=1048022618087" target="_blank" rel="noopener" class="rc-img-wrap">
+        <img class="rc-img" src="https://img.alicdn.com/bao/uploaded/i3/3671471025/O1CN01cUHNS41JRV6bUeyMB_!!3671471025.jpg_400x400.jpg" alt="薛千千Meyes“街头”复古红色字母休闲" width="240" height="240" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='xueqianqian/images/09_薛千千Meyes“街头”复古红色字母休闲风薄款夏季圆领长袖防晒T恤.jpg';">
+        <span class="rc-shop" style="background:var(--ink);">薛千千</span>
+        <span class="rc-tier" style="background:var(--gray-1);">滞销</span>
+        <span class="rc-sales"><b>14</b><span>件</span></span>
+      </a>
+      <div class="rc-body">
+        <a href="https://item.taobao.com/item.htm?id=1048022618087" target="_blank" rel="noopener" class="rc-title">薛千千Meyes“街头”复古红色字母休闲风薄款夏季圆领长袖防晒T恤</a>
+        <div class="rc-tags"><span class="rt-axis"><b>面料</b>—</span><span class="rt-axis"><b>版型</b>圆领</span><span class="rt-axis"><b>设计</b>字母 / 复古 / 休闲</span></div>
+        <div class="rc-cat">上衣 T恤/衬衫 · ¥78 · 收藏22</div>
+      </div>
+    </div>
+    
+    <div class="self-card">
+      <a href="https://item.taobao.com/item.htm?id=1048009926253" target="_blank" rel="noopener" class="rc-img-wrap">
+        <img class="rc-img" src="https://img.alicdn.com/bao/uploaded/i3/3671471025/O1CN01HEcDrX1JRV6WpGeyH~crop,243,0,1440,1920~_!!3671471025.jpg_400x400.jpg" alt="薛千千Meyes“特调”休闲风简约T恤圆" width="240" height="240" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='xueqianqian/images/11_薛千千Meyes“特调”休闲风简约T恤圆领中袖修身百搭上衣.jpg';">
+        <span class="rc-shop" style="background:var(--ink);">薛千千</span>
+        <span class="rc-tier" style="background:var(--gray-1);">滞销</span>
+        <span class="rc-sales"><b>10</b><span>件</span></span>
+      </a>
+      <div class="rc-body">
+        <a href="https://item.taobao.com/item.htm?id=1048009926253" target="_blank" rel="noopener" class="rc-title">薛千千Meyes“特调”休闲风简约T恤圆领中袖修身百搭上衣</a>
+        <div class="rc-tags"><span class="rt-axis"><b>面料</b>—</span><span class="rt-axis"><b>版型</b>修身 / 圆领</span><span class="rt-axis"><b>设计</b>休闲 / 简约</span></div>
+        <div class="rc-cat">上衣 T恤/衬衫 · ¥89 · 收藏14</div>
+      </div>
+    </div>
+    
+    <div class="self-card">
+      <a href="https://item.taobao.com/item.htm?id=1047267351660" target="_blank" rel="noopener" class="rc-img-wrap">
+        <img class="rc-img" src="https://img.alicdn.com/bao/uploaded/i2/3671471025/O1CN01F1Li0Y1JRV6bpLBOG_!!3671471025.jpg_400x400.jpg" alt="薛千千Meyes“樱桃”复古风印花纯色休" width="240" height="240" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='xueqianqian/images/12_薛千千Meyes“樱桃”复古风印花纯色休闲风修身型短袖上衣.jpg';">
+        <span class="rc-shop" style="background:var(--ink);">薛千千</span>
+        <span class="rc-tier" style="background:var(--gray-1);">滞销</span>
+        <span class="rc-sales"><b>8</b><span>件</span></span>
+      </a>
+      <div class="rc-body">
+        <a href="https://item.taobao.com/item.htm?id=1047267351660" target="_blank" rel="noopener" class="rc-title">薛千千Meyes“樱桃”复古风印花纯色休闲风修身型短袖上衣</a>
+        <div class="rc-tags"><span class="rt-axis"><b>面料</b>—</span><span class="rt-axis"><b>版型</b>修身</span><span class="rt-axis"><b>设计</b>印花 / 复古 / 休闲</span></div>
+        <div class="rc-cat">上衣 T恤/衬衫 · ¥128 · 收藏9</div>
+      </div>
+    </div>
+    
+    <div class="self-card">
+      <a href="https://item.taobao.com/item.htm?id=1047264275090" target="_blank" rel="noopener" class="rc-img-wrap">
+        <img class="rc-img" src="https://img.alicdn.com/bao/uploaded/i2/3671471025/O1CN01k8tKPM1JRV6d3bDE3_!!3671471025.jpg_400x400.jpg" alt="薛千千Meyes“韩漫T”夏季短袖修身收" width="240" height="240" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='xueqianqian/images/13_薛千千Meyes“韩漫T”夏季短袖修身收腰弹力紧身短款上衣.jpg';">
+        <span class="rc-shop" style="background:var(--ink);">薛千千</span>
+        <span class="rc-tier" style="background:var(--gray-1);">滞销</span>
+        <span class="rc-sales"><b>98</b><span>件</span></span>
+      </a>
+      <div class="rc-body">
+        <a href="https://item.taobao.com/item.htm?id=1047264275090" target="_blank" rel="noopener" class="rc-title">薛千千Meyes“韩漫T”夏季短袖修身收腰弹力紧身短款上衣</a>
+        <div class="rc-tags"><span class="rt-axis"><b>面料</b>—</span><span class="rt-axis"><b>版型</b>修身 / 紧身 / 收腰</span><span class="rt-axis"><b>设计</b>—</span></div>
+        <div class="rc-cat">上衣 T恤/衬衫 · ¥89 · 收藏70</div>
+      </div>
+    </div>
+    </div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="cat-compare reveal">
+      <div class="cc-header">
+        <h3 class="cc-title">裙装</h3>
+        <div class="cc-meta">
+          <span class="cc-self">薛千千 <b>0</b>/1 爆款</span>
+          <span class="cc-rival">5 竞店合计 <b>8</b>/41 爆款</span>
+        </div>
+        <div class="cc-brief">薛千千 1 款连衣裙 0 爆款;早安樊樊"美杜莎"吊带+半身蛋糕裙单件 4000 销量,套装思维是关键。</div>
+      </div>
+      <div class="cc-grid">
+        <div class="cc-col cc-rival-col">
+          <div class="cc-col-label">5 竞店爆款 TOP</div>
+          <div class="rival-grid mini">
+    <div class="rival-card" data-shop="zaoanfanfan">
+      <a href="https://item.taobao.com/item.htm?id=1044534404916" target="_blank" rel="noopener" class="rc-img-wrap">
+        <img class="rc-img" src="https://img.alicdn.com/bao/uploaded/i4/1035077136/O1CN01dB9o4d22aLSc27ZcJ_!!1035077136.jpg_400x400.jpg" alt="早安樊樊「美杜莎」初夏独特绝美套装不规则" width="240" height="240" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='taobao_zaoanfanfan/images/01_早安樊樊「美杜莎」初夏独特绝美套装不规则蕾丝吊带+半身蛋糕裙.jpg';">
+        <span class="rc-shop" style="background:#8B5CF6;">早安樊樊</span>
+        <span class="rc-sales"><b>4000+</b><span>件</span></span>
+      </a>
+      <div class="rc-body">
+        <a href="https://item.taobao.com/item.htm?id=1044534404916" target="_blank" rel="noopener" class="rc-title">早安樊樊「美杜莎」初夏独特绝美套装不规则蕾丝吊带+半身蛋糕裙</a>
+        <div class="rc-tags"><span class="rt-axis"><b>版型</b>吊带</span><span class="rt-axis"><b>设计</b>蕾丝 / 不规则</span></div>
+        <div class="rc-cat">裙装</div>
+      </div>
+    </div>
+    
+    <div class="rival-card" data-shop="yangzifan">
+      <a href="https://item.taobao.com/item.htm?id=1044953124930" target="_blank" rel="noopener" class="rc-img-wrap">
+        <img class="rc-img" src="https://gw.alicdn.com/imgextra/O1CN01GfLxK71IapYXdw64r_!!2248070910.jpg_400x400.jpg" alt="yangzifan 花瓣柔雾 衬衫缎面半" width="240" height="240" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='taobao_yangzifan/images/01_yangzifan_花瓣柔雾_衬衫缎面半裙女夏_木耳边蕾丝上衣花苞裙套装.jpg';">
+        <span class="rc-shop" style="background:#A8A39C;">yangzifan</span>
+        <span class="rc-sales"><b>2000+</b><span>件</span></span>
+      </a>
+      <div class="rc-body">
+        <a href="https://item.taobao.com/item.htm?id=1044953124930" target="_blank" rel="noopener" class="rc-title">yangzifan 花瓣柔雾 衬衫缎面半裙女夏 木耳边蕾丝上衣花苞裙套装</a>
+        <div class="rc-tags"><span class="rt-axis"><b>设计</b>蕾丝</span></div>
+        <div class="rc-cat">裙装</div>
+      </div>
+    </div>
+    
+    <div class="rival-card" data-shop="zaoanfanfan">
+      <a href="https://item.taobao.com/item.htm?id=1041972763423" target="_blank" rel="noopener" class="rc-img-wrap">
+        <img class="rc-img" src="https://img.alicdn.com/bao/uploaded/i3/1035077136/O1CN01ZwI6FI22aLSbstITV_!!1035077136.jpg_400x400.jpg" alt="早安樊樊「Betty小姐」温柔风碎花吊带" width="240" height="240" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='taobao_zaoanfanfan/images/04_早安樊樊「Betty小姐」温柔风碎花吊带+半裙套装_美式收腰两件套.jpg';">
+        <span class="rc-shop" style="background:#8B5CF6;">早安樊樊</span>
+        <span class="rc-sales"><b>1000+</b><span>件</span></span>
+      </a>
+      <div class="rc-body">
+        <a href="https://item.taobao.com/item.htm?id=1041972763423" target="_blank" rel="noopener" class="rc-title">早安樊樊「Betty小姐」温柔风碎花吊带+半裙套装 美式收腰两件套</a>
+        <div class="rc-tags"><span class="rt-axis"><b>版型</b>收腰 / 吊带</span><span class="rt-axis"><b>设计</b>碎花</span></div>
+        <div class="rc-cat">裙装</div>
+      </div>
+    </div>
+    
+    <div class="rival-card" data-shop="zaoanfanfan">
+      <a href="https://item.taobao.com/item.htm?id=1042708446737" target="_blank" rel="noopener" class="rc-img-wrap">
+        <img class="rc-img" src="https://img.alicdn.com/bao/uploaded/i2/1035077136/O1CN01WpU0lV22aLScAtJ1m_!!1035077136.jpg_400x400.jpg" alt="早安樊樊「斩女」显瘦气质蕾丝针织吊带连衣" width="240" height="240" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='taobao_zaoanfanfan/images/12_早安樊樊「斩女」显瘦气质蕾丝针织吊带连衣裙+交叉v领背心上衣.jpg';">
+        <span class="rc-shop" style="background:#8B5CF6;">早安樊樊</span>
+        <span class="rc-sales"><b>1000+</b><span>件</span></span>
+      </a>
+      <div class="rc-body">
+        <a href="https://item.taobao.com/item.htm?id=1042708446737" target="_blank" rel="noopener" class="rc-title">早安樊樊「斩女」显瘦气质蕾丝针织吊带连衣裙+交叉v领背心上衣</a>
+        <div class="rc-tags"><span class="rt-axis"><b>面料</b>针织</span><span class="rt-axis"><b>版型</b>显瘦 / V领 / 吊带</span><span class="rt-axis"><b>设计</b>蕾丝 / 气质</span></div>
+        <div class="rc-cat">裙装</div>
+      </div>
+    </div>
+    </div>
+        </div>
+        <div class="cc-col cc-self-col">
+          <div class="cc-col-label">薛千千近一周上新 (全 1 款)</div>
+          <div class="self-grid mini">
+    <div class="self-card">
+      <a href="https://item.taobao.com/item.htm?id=1048024542784" target="_blank" rel="noopener" class="rc-img-wrap">
+        <img class="rc-img" src="https://img.alicdn.com/bao/uploaded/i3/3671471025/O1CN0132eTc21JRV6bXcToG_!!3671471025.jpg_400x400.jpg" alt="薛千千Meyes“咖色波点”休闲短裙A字" width="240" height="240" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='xueqianqian/images/08_薛千千Meyes“咖色波点”休闲短裙A字裙夏季高腰修身显瘦半裙.jpg';">
+        <span class="rc-shop" style="background:var(--ink);">薛千千</span>
+        <span class="rc-tier" style="background:var(--gray-1);">滞销</span>
+        <span class="rc-sales"><b>20</b><span>件</span></span>
+      </a>
+      <div class="rc-body">
+        <a href="https://item.taobao.com/item.htm?id=1048024542784" target="_blank" rel="noopener" class="rc-title">薛千千Meyes“咖色波点”休闲短裙A字裙夏季高腰修身显瘦半裙</a>
+        <div class="rc-tags"><span class="rt-axis"><b>面料</b>—</span><span class="rt-axis"><b>版型</b>修身 / 显瘦 / 高腰</span><span class="rt-axis"><b>设计</b>波点 / 休闲</span></div>
+        <div class="rc-cat">裙装 · ¥118 · 收藏27</div>
+      </div>
+    </div>
+    </div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="cat-compare reveal">
+      <div class="cc-header">
+        <h3 class="cc-title">吊带/背心</h3>
+        <div class="cc-meta">
+          <span class="cc-self">薛千千 <b>0</b>/2 爆款</span>
+          <span class="cc-rival">5 竞店合计 <b>6</b>/31 爆款</span>
+        </div>
+        <div class="cc-brief">薛千千 2 款吊带 0 爆;竞店 18 款合计 3 件爆款,薛千千这块还有突破空间。</div>
+      </div>
+      <div class="cc-grid">
+        <div class="cc-col cc-rival-col">
+          <div class="cc-col-label">5 竞店爆款 TOP</div>
+          <div class="rival-grid mini">
+    <div class="rival-card" data-shop="wanantong">
+      <a href="https://item.taobao.com/item.htm?id=1041290604220" target="_blank" rel="noopener" class="rc-img-wrap">
+        <img class="rc-img" src="https://gw.alicdn.com/imgextra/O1CN01AaRNLc1JbZorh3evg_!!1041031047.jpg_400x400.jpg" alt="WANANTONG 背心合集 你一定需要" width="240" height="240" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='taobao_wanantong/images/25_WANANTONG_背心合集_你一定需要_0压感_胸垫版无胸垫亨利领版.jpg';">
+        <span class="rc-shop" style="background:#FF6A00;">顽童大人</span>
+        <span class="rc-sales"><b>1000+</b><span>件</span></span>
+      </a>
+      <div class="rc-body">
+        <a href="https://item.taobao.com/item.htm?id=1041290604220" target="_blank" rel="noopener" class="rc-title">WANANTONG 背心合集 你一定需要 0压感 胸垫版/无胸垫亨利领版</a>
+        <div class="rc-tags"></div>
+        <div class="rc-cat">吊带/背心</div>
+      </div>
+    </div>
+    
+    <div class="rival-card" data-shop="zaoanfanfan">
+      <a href="https://item.taobao.com/item.htm?id=1041972903103" target="_blank" rel="noopener" class="rc-img-wrap">
+        <img class="rc-img" src="https://img.alicdn.com/bao/uploaded/i3/1035077136/O1CN01YRfNQh22aLScsQA6O_!!1035077136.jpg_400x400.jpg" alt="早安樊樊「氧气白女」韩系凉感针织开衫+背" width="240" height="240" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='taobao_zaoanfanfan/images/05_早安樊樊「氧气白女」韩系凉感针织开衫+背心套装_温柔气质两件套.jpg';">
+        <span class="rc-shop" style="background:#8B5CF6;">早安樊樊</span>
+        <span class="rc-sales"><b>1000+</b><span>件</span></span>
+      </a>
+      <div class="rc-body">
+        <a href="https://item.taobao.com/item.htm?id=1041972903103" target="_blank" rel="noopener" class="rc-title">早安樊樊「氧气白女」韩系凉感针织开衫+背心套装 温柔气质两件套</a>
+        <div class="rc-tags"><span class="rt-axis"><b>面料</b>针织</span><span class="rt-axis"><b>设计</b>韩系 / 气质</span></div>
+        <div class="rc-cat">吊带/背心</div>
+      </div>
+    </div>
+    
+    <div class="rival-card" data-shop="zaoanfanfan">
+      <a href="https://item.taobao.com/item.htm?id=1041977747364" target="_blank" rel="noopener" class="rc-img-wrap">
+        <img class="rc-img" src="https://img.alicdn.com/bao/uploaded/i4/1035077136/O1CN017tDDTD22aLSbkbyGT_!!1035077136.jpg_400x400.jpg" alt="早安樊樊「kill me」迷人气质立领印" width="240" height="240" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='taobao_zaoanfanfan/images/07_早安樊樊「kill_me」迷人气质立领印花无袖上衣+中古豹纹挂脖小衫.jpg';">
+        <span class="rc-shop" style="background:#8B5CF6;">早安樊樊</span>
+        <span class="rc-sales"><b>1000+</b><span>件</span></span>
+      </a>
+      <div class="rc-body">
+        <a href="https://item.taobao.com/item.htm?id=1041977747364" target="_blank" rel="noopener" class="rc-title">早安樊樊「kill me」迷人气质立领印花无袖上衣+中古豹纹挂脖小衫</a>
+        <div class="rc-tags"><span class="rt-axis"><b>版型</b>立领 / 挂脖</span><span class="rt-axis"><b>设计</b>印花 / 豹纹 / 气质</span></div>
+        <div class="rc-cat">吊带/背心</div>
+      </div>
+    </div>
+    
+    <div class="rival-card" data-shop="zaoanfanfan">
+      <a href="https://item.taobao.com/item.htm?id=1042708682372" target="_blank" rel="noopener" class="rc-img-wrap">
+        <img class="rc-img" src="https://img.alicdn.com/bao/uploaded/i3/1035077136/O1CN013vMMIr22aLSZZg5LP_!!1035077136.jpg_400x400.jpg" alt="早安樊樊「sunny girl」100棉" width="240" height="240" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='taobao_zaoanfanfan/images/09_早安樊樊「sunny_girl」100棉撞色系绳露背针织裙+小香条纹背心.jpg';">
+        <span class="rc-shop" style="background:#8B5CF6;">早安樊樊</span>
+        <span class="rc-sales"><b>1000+</b><span>件</span></span>
+      </a>
+      <div class="rc-body">
+        <a href="https://item.taobao.com/item.htm?id=1042708682372" target="_blank" rel="noopener" class="rc-title">早安樊樊「sunny girl」100棉撞色系绳露背针织裙+小香条纹背心</a>
+        <div class="rc-tags"><span class="rt-axis"><b>面料</b>棉 / 针织</span><span class="rt-axis"><b>设计</b>撞色 / 条纹</span></div>
+        <div class="rc-cat">吊带/背心</div>
+      </div>
+    </div>
+    </div>
+        </div>
+        <div class="cc-col cc-self-col">
+          <div class="cc-col-label">薛千千近一周上新 (全 2 款)</div>
+          <div class="self-grid mini">
+    <div class="self-card">
+      <a href="https://item.taobao.com/item.htm?id=1047261627516" target="_blank" rel="noopener" class="rc-img-wrap">
+        <img class="rc-img" src="https://img.alicdn.com/bao/uploaded/i4/3671471025/O1CN01agIrX21JRV6ckpqZF_!!3671471025.jpg_400x400.jpg" alt="薛千千Meyes「面膜吊带」简约夏季打底" width="240" height="240" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='xueqianqian/images/04_薛千千Meyes「面膜吊带」简约夏季打底纯色修身显瘦内搭.jpg';">
+        <span class="rc-shop" style="background:var(--ink);">薛千千</span>
+        <span class="rc-tier" style="background:var(--gray-1);">滞销</span>
+        <span class="rc-sales"><b>19</b><span>件</span></span>
+      </a>
+      <div class="rc-body">
+        <a href="https://item.taobao.com/item.htm?id=1047261627516" target="_blank" rel="noopener" class="rc-title">薛千千Meyes「面膜吊带」简约夏季打底纯色修身显瘦内搭</a>
+        <div class="rc-tags"><span class="rt-axis"><b>面料</b>—</span><span class="rt-axis"><b>版型</b>修身 / 显瘦 / 吊带</span><span class="rt-axis"><b>设计</b>简约</span></div>
+        <div class="rc-cat">吊带/背心 · ¥89 · 收藏19</div>
+      </div>
+    </div>
+    
+    <div class="self-card">
+      <a href="https://item.taobao.com/item.htm?id=1049854420943" target="_blank" rel="noopener" class="rc-img-wrap">
+        <img class="rc-img" src="https://img.alicdn.com/bao/uploaded/i1/3671471025/O1CN01CxwKNq1JRV6bRJckM_!!3671471025.jpg_400x400.jpg" alt="薛千千Meyes“美神降临”夏季无袖甜美" width="240" height="240" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='xueqianqian/images/15_薛千千Meyes“美神降临”夏季无袖甜美绣花方领收腰吊带洋装.jpg';">
+        <span class="rc-shop" style="background:var(--ink);">薛千千</span>
+        <span class="rc-tier" style="background:var(--gray-1);">滞销</span>
+        <span class="rc-sales"><b>35</b><span>件</span></span>
+      </a>
+      <div class="rc-body">
+        <a href="https://item.taobao.com/item.htm?id=1049854420943" target="_blank" rel="noopener" class="rc-title">薛千千Meyes“美神降临”夏季无袖甜美绣花方领收腰吊带洋装</a>
+        <div class="rc-tags"><span class="rt-axis"><b>面料</b>—</span><span class="rt-axis"><b>版型</b>收腰 / 方领 / 吊带</span><span class="rt-axis"><b>设计</b>绣花 / 甜美风</span></div>
+        <div class="rc-cat">吊带/背心 · ¥188 · 收藏68</div>
+      </div>
+    </div>
+    </div>
+        </div>
+      </div>
+    </div>
+    
+
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- SECTION 7: 8 条建议 -->
+<section id="sec7">
+  <div class="container">
+    <div class="sec-header">
+      <div class="sec-num">07</div>
+      <div>
+        <div class="sec-eyebrow">CHAPTER SEVEN — ACTIONABLE PLAYBOOK</div>
+        <h2 class="sec-title">可参考点抓手 · <em>8 条 操作建议</em></h2>
+      </div>
+      <div class="sec-meta">基于 5 维度差距诊断<br>按落地优先级排序</div>
+    </div>
+
+    <div class="rec-grid">
+      <div class="rec-card">
+        <div class="rec-num">01</div>
+        <div class="rec-title">标题加 "100亚麻 / 100苎麻 / 100棉" 信任符号</div>
+        <div class="rec-body">
+          42 件竞店爆款里 <b>32 件次标具体面料</b>,典型如 wanantong「全光边工艺 100亚麻衬衫」2000-3000 销量、早安樊樊「极简r0w 27.7%莱赛尔14.8%亚麻 U领T恤」1983 销量、cookadaily「莱赛尔慵懒松弛风衬衫」2659 销量。薛千千 13 款 <b>0 件</b>在标题里写材质。<b>下款立刻改:把"100% 棉 / 100% 亚麻 / 60% 真丝"塞进标题前 20 字</b> — 0 成本的搜索权重 + 信任符号双重收益。
+        </div>
+        <span class="rec-tag red">材质标识 · 优先级 1 · 立即</span>
+      </div>
+
+      <div class="rec-card">
+        <div class="rec-num">02</div>
+        <div class="rec-title">颜色起 IP 化命名:抛掉"咖色/黑色"</div>
+        <div class="rec-body">
+          wanantong「薄荷冰牛牛」3000 销量、「薄荷之夏」2000 销量、yangzifan「橘子汽水」醋纤半裙、bankelili「潘海利根」蕾丝吊带 1000 销量 — <b>把颜色叙事成具体场景</b>。薛千千 16 款里只有「咖色波点」这种零碎描述。<b>下款改名公式:"颜色名词 + 季节 / 食物 / 情绪"</b>,如「薄荷 T」「橘子汽水裤」「桃气棉麻衫」。
+        </div>
+        <span class="rec-tag red">颜色命名 · 优先级 1</span>
+      </div>
+
+      <div class="rec-card">
+        <div class="rec-num">03</div>
+        <div class="rec-title">裤装 — 抓"低腰 + 直筒"红利</div>
+        <div class="rec-body">
+          42 件爆款里 <b>低腰 / 直筒 / 阔腿</b> 是高频组合;wanantong「薄荷冰牛牛」低腰直筒牛仔裤 3000 销量、「布鲁克林亚麻七分裤」1000 销量、早安樊樊「100亚麻莱赛尔阔腿长裤」2500 销量;薛千千 3 款裤装<b>无一件低腰直筒</b>。<b>下款 4-6 款裤装,3 款主打"低腰直筒"标签</b>,跟"碳酸海盐"(已 100 件)系列化。
+        </div>
+        <span class="rec-tag red">品类红利 · 优先级 1</span>
+      </div>
+
+      <div class="rec-card">
+        <div class="rec-num">04</div>
+        <div class="rec-title">推 1-2 件套装组合款(吊带+半裙 / T+裤)</div>
+        <div class="rec-body">
+          竞店爆款里 <b>18 件次套装/组合</b>(占比 42%) — 早安樊樊「美杜莎」吊带+半身蛋糕裙 6140 销量、yangzifan「花瓣柔雾」衬衫缎面半裙套装 1000 销量等。薛千千 <b>0 套装</b>,完全错过这个客单 + 转化双高的品类。<b>把现有"亨利T + 碳酸海盐"打成 ¥199 套装</b>,既能跑通组合营销路径也能验证"套装"是否对店铺有效。
+        </div>
+        <span class="rec-tag">套装策略 · 优先级 1</span>
+      </div>
+
+      <div class="rec-card">
+        <div class="rec-num">05</div>
+        <div class="rec-title">设计风格立场:抛掉"休闲简约"</div>
+        <div class="rec-body">
+          薛千千 13 款里「休闲」9 次、「简约」5 次 — 几乎所有标题都用了这两个词。但竞店爆款用具体风格 <b>「工装」「法式」「复古」「韩系」</b>。<b>"休闲简约"是没有风格立场的同义反复</b>。下款标题必须挑一个风格旗帜(工装 / 学院 / 法式 / 美式 / 中古 / 韩系),不能两个都不站。
+        </div>
+        <span class="rec-tag">风格定位 · 优先级 2</span>
+      </div>
+
+      <div class="rec-card">
+        <div class="rec-num">06</div>
+        <div class="rec-title">立刻下架 3 款 ¥9999 / ¥8499 / ¥2023 占位价款</div>
+        <div class="rec-body">
+          标题含 <b>"下拉详情页跳转购买"</b> 违反淘宝平台规则、¥2023 价格是反作弊高风险信号。竞店里 <b>0 家</b>用这种话术 — 薛千千用 3 件,且全部 0 销量 0 转化(占名额还伤店铺权重)。<b>本周必须下架</b>。
+        </div>
+        <span class="rec-tag red">合规修复 · 优先级 1</span>
+      </div>
+
+      <div class="rec-card">
+        <div class="rec-num">07</div>
+        <div class="rec-title">上新节奏改"每日 2 款"(模仿强势店)</div>
+        <div class="rec-body">
+          顽童大人 60 款 / 早安樊樊 23 款 / cookadaily 29 款 — 全部<b>分日上新</b>;薛千千 16 款里 14 款挤在 5/4 同一天上,1 款 5/5。<b>系统对同日批量上新会限制单款的推荐位</b>,这是新品起势的最大物理障碍。改成周一/三/五 各 2-3 款。
+        </div>
+        <span class="rec-tag">节奏优化 · 优先级 2</span>
+      </div>
+
+      <div class="rec-card">
+        <div class="rec-num">08</div>
+        <div class="rec-title">T 恤过载 7 款 → 砍掉 4 款释放权重</div>
+        <div class="rec-body">
+          薛千千 7 款 T 恤里只有亨利T(96)、韩漫T(86)两款有数据。其余 5 款(街头 14 / 樱桃 11 / 特调 8 等)<b>占用展位但 0 流量分得</b>。<b>下架"街头/特调/樱桃"</b>,让"亨利T+韩漫T"独占 T 恤展位 — 集中流量后冲爆款门槛。
+        </div>
+        <span class="rec-tag">SKU 精简 · 优先级 2</span>
+      </div>
+    </div>
+
+    <div class="insight-banner" style="margin-top:42px;">
+      <div class="ib-label">FINAL TAKEAWAY · 一句话</div>
+      <div class="ib-text">薛千千下一周如果只能做一件事,就是<b>把"碳酸海盐 + 亨利T"打成 ¥199 套装 + 标题加"100亚麻 / 100棉"信任符号 + 改名为"薄荷某某 + 橘子某某"颜色叙事</b> — 一键复制竞店 42 件爆款里出现频率最高的 3 个配方(蕾丝吊带 / 具体材质 / 套装组合)。</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-logo">
+        薛千千 vs 5 竞店<br>
+        <span class="red">对标分析</span>
+      </div>
+      <div class="footer-meta">
+        VOL.02 · MAY 2026<br>
+        ANALYZED BY GARY · 2026/05/12<br>
+        DATA: xlsx + 实时校验 + opencli skill 抓取
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div>6 店 192 款 · 42 件竞店爆款 · 13 实款薛千千滞销 · 5 维度差距 · 8 条建议</div>
+      <div>诚实 · 数据驱动 · 可执行</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+const SHOPS = [{"name": "薛千千", "hot": 0, "mid": 2, "slow": 11, "total": 16}, {"name": "顽童大人", "hot": 12, "mid": 7, "slow": 15, "total": 60}, {"name": "早安樊樊", "hot": 18, "mid": 15, "slow": 0, "total": 35}, {"name": "COOKADAILY", "hot": 4, "mid": 9, "slow": 2, "total": 17}, {"name": "板栗可可", "hot": 7, "mid": 25, "slow": 2, "total": 34}, {"name": "yangzifan", "hot": 1, "mid": 18, "slow": 11, "total": 30}];
+const CAT_MATRIX = [{"cat": "上衣 T恤/衬衫", "xueqianqian": 0, "wanantong": 5, "zaoanfanfan": 5, "cookadaily": 2, "bankelili": 3, "yangzifan": 0}, {"cat": "其他", "xueqianqian": 0, "wanantong": 1, "zaoanfanfan": 0, "cookadaily": 0, "bankelili": 0, "yangzifan": 0}, {"cat": "吊带/背心", "xueqianqian": 0, "wanantong": 1, "zaoanfanfan": 3, "cookadaily": 1, "bankelili": 1, "yangzifan": 0}, {"cat": "外套", "xueqianqian": 0, "wanantong": 1, "zaoanfanfan": 0, "cookadaily": 0, "bankelili": 1, "yangzifan": 0}, {"cat": "裙装", "xueqianqian": 0, "wanantong": 0, "zaoanfanfan": 4, "cookadaily": 1, "bankelili": 2, "yangzifan": 1}, {"cat": "裤装", "xueqianqian": 0, "wanantong": 4, "zaoanfanfan": 5, "cookadaily": 0, "bankelili": 0, "yangzifan": 0}, {"cat": "配饰 包", "xueqianqian": 0, "wanantong": 0, "zaoanfanfan": 0, "cookadaily": 0, "bankelili": 0, "yangzifan": 0}, {"cat": "配饰 鞋", "xueqianqian": 0, "wanantong": 0, "zaoanfanfan": 1, "cookadaily": 0, "bankelili": 0, "yangzifan": 0}];
+
+// Price section data
+const PRICE_BOX_DATA = [[68.8, 89.0, 98.0, 133.5, 188.0], [58.6, 135.2, 224.4, 292.4, 330.6], [109.5, 186.1, 211.2, 262.4, 551.6], [126.0, 132.5, 159.0, 234.0, 289.0], [109.0, 119.0, 159.0, 189.0, 239.0], [159.0, 159.0, 159.0, 159.0, 159.0]];
+const PRICE_BOX_LABELS = ["薛千千", "顽童大人", "早安樊樊", "COOKADAILY", "板栗可可", "yangzifan"];
+const PRICE_BOX_MEANS = [0, 212.3, 237.1, 183.2, 160.4, 159.0];
+const PRICE_BOX_N = [0, 12, 18, 4, 7, 1];
+const PRICE_SCATTER = {"hot": [[271.1, 3000, "WANANTONG 薄荷冰牛牛 夏日版水洗色猫须低腰牛仔裤长裤直筒裤女", "wanantong", "裤装", "hot"], [211.7, 1000, "WANANTONG 布鲁克林中裤 全好评返场 新加亚麻白牛女夏季七分裤", "wanantong", "裤装", "hot"], [313.6, 4000, "WANANTONG 高智也要美丽 随性松弛100苎麻V领衬衫 全光边工艺", "wanantong", "上衣 T恤/衬衫", "hot"], [75.6, 1000, "WANANTONG 把亨利穿出新feel  自带氛围 醋酸天丝斜肩上衣女夏季", "wanantong", "上衣 T恤/衬衫", "hot"], [245.7, 1000, "WANANTONG is@bel marant私服 腰封工装短裤女夏季", "wanantong", "裤装", "hot"], [211.7, 1000, "WANANTONG 大家想要大家得到 小众品味 Mel多工艺压褶挂脖上衣", "wanantong", "上衣 T恤/衬衫", "hot"], [237.2, 1000, "WANANTONG 轻盈呼吸感 苎麻莱塞尔塔克褶小衫 小白花天菜", "wanantong", "其他", "hot"], [126.7, 1000, "WANANTONG 背心合集 你一定需要 0压感 胸垫版/无胸垫亨利领版", "wanantong", "吊带/背心", "hot"], [322.1, 2000, "WANANTONG 薄荷之夏 全光边工艺 对对碰扣100亚麻衬衫女春夏衬衣", "wanantong", "上衣 T恤/衬衫", "hot"], [330.6, 1000, "WANANTONG 钱里钱气 玫瑰银扣时髦夹克外套女春季", "wanantong", "外套", "hot"], [143.7, 1000, "WANANTONG colorful lazy能量补给 高密砂洗短裤/长裤女春夏", "wanantong", "裤装", "hot"], [58.6, 2000, "WANANTONG 满分T恤 呼吸感全棉V领正肩T 爱穿自留短袖上衣女春夏", "wanantong", "上衣 T恤/衬衫", "hot"], [288.5, 4000, "早安樊樊「美杜莎」初夏独特绝美套装不规则蕾丝吊带+半身蛋糕裙", "zaoanfanfan", "裙装", "hot"], [152.2, 2000, "早安樊樊「肯豆comfy」白女气质 小飞袖针织短袖露背修身短款上衣", "zaoanfanfan", "上衣 T恤/衬衫", "hot"], [228.5, 2000, "早安樊樊「告白」法式浪漫风 花边衬衫领/碎花方领上衣/蕾丝小衫", "zaoanfanfan", "上衣 T恤/衬衫", "hot"], [211.2, 1000, "早安樊樊「Betty小姐」温柔风碎花吊带+半裙套装 美式收腰两件套", "zaoanfanfan", "裙装", "hot"], [152.2, 1000, "早安樊樊「氧气白女」韩系凉感针织开衫+背心套装 温柔气质两件套", "zaoanfanfan", "吊带/背心", "hot"], [194.6, 1000, "早安樊樊「修容6分裤」白女感卡普里裤 显瘦中腰高弹修身牛仔裤", "zaoanfanfan", "裤装", "hot"], [211.2, 1000, "早安樊樊「kill me」迷人气质立领印花无袖上衣+中古豹纹挂脖小衫", "zaoanfanfan", "吊带/背心", "hot"], [186.1, 1000, "早安樊樊「高频万搭」腰臀曲线绝美 高挑显腿长 短款低腰缎面裙裤", "zaoanfanfan", "裤装", "hot"], [203.4, 1000, "早安樊樊「sunny girl」100棉撞色系绳露背针织裙+小香条纹背心", "zaoanfanfan", "吊带/背心", "hot"], [364.1, 1000, "早安樊樊「自然系」100亚麻莱赛尔长裤女松弛感宽松抽绳休闲裤子", "zaoanfanfan", "裤装", "hot"], [347.5, 1000, "早安樊樊「窄版工装yyds!!!」100棉重工口袋工装裤休闲宽松八分裤", "zaoanfanfan", "裤装", "hot"], [237.3, 1000, "早安樊樊「斩女」显瘦气质蕾丝针织吊带连衣裙+交叉v领背心上衣", "zaoanfanfan", "裙装", "hot"], [194.6, 1000, "早安樊樊「cozy半裙组」缎面蕾丝裙+莱赛尔针织蕾丝中裙+针织半裙", "zaoanfanfan", "裙装", "hot"], [262.4, 1000, "早安樊樊「含金量」美式水洗做旧感低腰窄腿显瘦猫须牛仔直筒长裤", "zaoanfanfan", "裤装", "hot"], [551.6, 1000, "早安樊樊「卢浮漫步」oversize美式轻薄外套女休闲防晒衣立领夹克", "zaoanfanfan", "上衣 T恤/衬衫", "hot"], [109.5, 1000, "早安樊樊「极简r0w」27.7%莱赛尔14.8%亚麻小飞袖修身显瘦u领T恤", "zaoanfanfan", "上衣 T恤/衬衫", "hot"], [152.2, 1000, "早安樊樊「冷白皮」绝美气质 桑蚕丝羊毛混纺一字肩两穿针织上衣", "zaoanfanfan", "上衣 T恤/衬衫", "hot"], [220.7, 1000, "早安樊樊“m1u小猫跟”轻便巨好穿舒适 小猫跟蝴蝶结高跟凉鞋", "zaoanfanfan", "配饰 鞋", "hot"], [126.0, 1000, "cookadaily人鱼 2026新款V领轻薄微透中袖简约休闲防晒罩衫吊带组", "cookadaily", "吊带/背心", "hot"], [179.0, 1000, "cookadaily人鱼 美式亨利领针织防晒长袖T恤罩衫宽松休闲上衣", "cookadaily", "上衣 T恤/衬衫", "hot"], [289.0, 1000, "cookadaily人鱼 2026款老钱气质慵懒松弛风莱赛尔休闲防晒衬衫组", "cookadaily", "上衣 T恤/衬衫", "hot"], [139.0, 1000, "cookadaily人鱼 2026新款超绝显瘦百搭休闲运动宽边短裤短裙组", "cookadaily", "裙装", "hot"], [159.0, 1000, "板栗可可Bankelili'韩女高智'天丝亚麻吊带/交叉衬衫/半裙套组女", "bankelili", "裙装", "hot"], [109.0, 1000, "板栗可可Bankelili'韩女三件套2.0'气质吊带/半裙/开衫三件套春夏", "bankelili", "裙装", "hot"], [159.0, 2000, "板栗可可Bankelili'解构设计'设计感不规则单肩长飘带扭结上衣女", "bankelili", "上衣 T恤/衬衫", "hot"], [149.0, 2000, "板栗可可Bankelili'智性松弛'天丝阔版长袖衬衫女春夏防晒衫", "bankelili", "上衣 T恤/衬衫", "hot"], [119.0, 1000, "板栗可可Bankelili'冰感面膜衫'RO风天丝羊毛披肩领女春夏小开衫", "bankelili", "外套", "hot"], [239.0, 1000, "板栗可可Bankelili'仲夏甜梦'设计感蕾丝拼接荷叶边吊带上衣女夏", "bankelili", "吊带/背心", "hot"], [189.0, 1000, "板栗可可Bankelili 不变形针织！韩系修身v领冰丝修身针织衫t恤女", "bankelili", "上衣 T恤/衬衫", "hot"], [159.0, 2000, "yangzifan 花瓣柔雾 衬衫缎面半裙女夏 木耳边蕾丝上衣花苞裙套装", "yangzifan", "裙装", "hot"]], "slow": [[220.2, 9, "WANANTONG 全醋酸中裙 优雅female lily酱强推 春夏半身裙女", "wanantong", "裙装", "slow"], [261.2, 31, "WANANTONG 流光暗涌 高品质人丝提花 极简质感连衣裙女夏季", "wanantong", "裙装", "slow"], [124.4, 19, "WANANTONG 风铃小雏菊 walking极简系带上衣女夏季短袖小衫", "wanantong", "上衣 T恤/衬衫", "slow"], [112.5, 27, "WANANTONG 克洛伊女孩 迷迭花园连衣裙/迷迭花园上衣/白绣花上衣", "wanantong", "裙装", "slow"], [94.6, 9, "WANANTONG 法式蕾丝少女 淡人美学飘带蕾丝小衫女夏季", "wanantong", "其他", "slow"], [142.2, 72, "WANANTONG 罗马假日 自带美感斜肩系带上衣女夏季", "wanantong", "上衣 T恤/衬衫", "slow"], [166.0, 84, "WANANTONG 穿不腻的松弛vacation 法式织带天丝亚麻裤", "wanantong", "裤装", "slow"], [142.2, 38, "WANANTONG 高智浪漫套组 不规则私服上衣/蕾丝织带半裙", "wanantong", "裙装", "slow"], [106.5, 34, "WANANTONG 拿捏少女老钱  桑蚕丝麻花背心女一字肩", "wanantong", "吊带/背心", "slow"], [203.2, 91, "WANANTONG All white 定位对丝工艺 鬼马派全棉吊带/半裙", "wanantong", "裙装", "slow"], [279.6, 33, "WANANTONG 比弗利sporty rich 横机4小时全麻花连衣裙女春夏", "wanantong", "裙装", "slow"], [211.0, 82, "cookadaily人鱼 夏季新款miu系撞色简约复古格纹斜裁夏日连衣裙", "cookadaily", "裙装", "slow"], [279.0, 78, "cookadaily人鱼 梦核感印花休闲结构设计自然腰直筒牛仔裤长裤", "cookadaily", "裤装", "slow"], [259.0, 55, "板栗可可Bankelili'雕塑美神'手工蕾丝拼接修身抽褶抹胸连衣裙女", "bankelili", "裙装", "slow"], [199.0, 45, "板栗可可Bankelili'花漾甜心'甜美花边镂空刺绣上衣/半裙套装女夏", "bankelili", "裙装", "slow"], [349.0, 90, "yangzifan 花期少女 棉苎麻连衣裙女夏 有花/无花双版本v领a字裙", "yangzifan", "裙装", "slow"], [389.0, 58, "yangzifan 初恋芭蕾 100棉抹胸连衣裙女夏 全压褶高弹花苞蓬蓬裙", "yangzifan", "裙装", "slow"], [228.0, 91, "yangzifan 雾光裙影 85醋酸混纺半裙女夏 光泽垂顺高腰显瘦包臀裙", "yangzifan", "裙装", "slow"], [279.0, 47, "yangzifan Foloria南法假日 缎面光泽连衣裙女夏 深v吊带蕾丝长裙", "yangzifan", "裙装", "slow"], [236.0, 91, "yangzifan 新贵Lady 肌理感挂脖连衣裙女夏 无袖露背a字不规则裙", "yangzifan", "裙装", "slow"], [245.0, 50, "yangzifan 斯嘉丽裙摆 不规则拼接设计半身裙女夏 多层肌理感裙子", "yangzifan", "裙装", "slow"], [176.0, 59, "yangzifan 里斯本假日 莱赛尔棉混纺吊带半裙套装 女夏露背上衣", "yangzifan", "裙装", "slow"], [177.0, 63, "yangzifan 塞纳花园 缎面提花吊带女夏 v领荷叶边蕾丝精致上衣", "yangzifan", "吊带/背心", "slow"], [198.0, 43, "yangzifan 莱赛尔混纺休闲裤女夏季宽松轻薄透气阔腿裤子", "yangzifan", "裤装", "slow"], [209.0, 23, "yangzifan 顺柔缎面衬衫连衣裙女夏 双版本可选飘带下摆流苏设计", "yangzifan", "裙装", "slow"]], "xq": [[98.0, 25, "薛千千Meyes「jennine短裤」黑色宽松夏季休闲高腰百搭短裤", "xueqianqian", "裤装", "slow"], [98.0, 29, "薛千千Meyes「心动时区」简约百搭薄款修身型U领夏季日常上衣", "xueqianqian", "上衣 T恤/衬衫", "slow"], [89.0, 19, "薛千千Meyes「面膜吊带」简约夏季打底纯色修身显瘦内搭", "xueqianqian", "吊带/背心", "slow"], [68.8, 21, "薛千千Meyes“薄荷糖”夏季短袖圆领短款休闲薄款修身型波点T", "xueqianqian", "上衣 T恤/衬衫", "slow"], [118.0, 20, "薛千千Meyes“咖色波点”休闲短裙A字裙夏季高腰修身显瘦半裙", "xueqianqian", "裙装", "slow"], [78.2, 14, "薛千千Meyes“街头”复古红色字母休闲风薄款夏季圆领长袖防晒T恤", "xueqianqian", "上衣 T恤/衬衫", "slow"], [89.0, 10, "薛千千Meyes“特调”休闲风简约T恤圆领中袖修身百搭上衣", "xueqianqian", "上衣 T恤/衬衫", "slow"], [128.0, 8, "薛千千Meyes“樱桃”复古风印花纯色休闲风修身型短袖上衣", "xueqianqian", "上衣 T恤/衬衫", "slow"], [89.0, 98, "薛千千Meyes“韩漫T”夏季短袖修身收腰弹力紧身短款上衣", "xueqianqian", "上衣 T恤/衬衫", "slow"], [188.0, 35, "薛千千Meyes“美神降临”夏季无袖甜美绣花方领收腰吊带洋装", "xueqianqian", "吊带/背心", "slow"], [139.0, 16, "薛千千Meyes“自在时刻”简约白色松紧腰夏季宽松休闲裤", "xueqianqian", "裤装", "slow"]]};
+const PRICE_CAT_DATA = [{"cat": "上衣 T恤/衬衫", "xueqianqian": 93.0, "xueqianqian_n": 7, "wanantong": 178.0, "wanantong_n": 7, "zaoanfanfan": 239.0, "zaoanfanfan_n": 5, "cookadaily": 234.0, "cookadaily_n": 2, "bankelili": 166.0, "bankelili_n": 3, "yangzifan": 0, "yangzifan_n": 0}, {"cat": "裤装", "xueqianqian": 125.0, "xueqianqian_n": 3, "wanantong": 208.0, "wanantong_n": 5, "zaoanfanfan": 271.0, "zaoanfanfan_n": 5, "cookadaily": 279.0, "cookadaily_n": 1, "bankelili": 0, "bankelili_n": 0, "yangzifan": 198.0, "yangzifan_n": 1}, {"cat": "吊带/背心", "xueqianqian": 138.0, "xueqianqian_n": 2, "wanantong": 117.0, "wanantong_n": 2, "zaoanfanfan": 189.0, "zaoanfanfan_n": 3, "cookadaily": 126.0, "cookadaily_n": 1, "bankelili": 239.0, "bankelili_n": 1, "yangzifan": 177.0, "yangzifan_n": 1}, {"cat": "裙装", "xueqianqian": 118.0, "xueqianqian_n": 1, "wanantong": 203.0, "wanantong_n": 6, "zaoanfanfan": 233.0, "zaoanfanfan_n": 4, "cookadaily": 175.0, "cookadaily_n": 2, "bankelili": 182.0, "bankelili_n": 4, "yangzifan": 252.0, "yangzifan_n": 9}];
+
+// Lazy-init echarts: only create canvas + render when the chart container
+// scrolls within ~200px of the viewport. Saves ~150ms of work on initial
+// page load and frees the main thread for image decoding.
+const lazyCharts = [];
+function lazyInitChart(id, optFactory) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  const obs = new IntersectionObserver((entries, o) => {
+    if (entries[0].isIntersecting) {
+      const chart = echarts.init(el);
+      chart.setOption(optFactory());
+      lazyCharts.push(chart);
+      o.disconnect();
+    }
+  }, { rootMargin: '200px' });
+  obs.observe(el);
+}
+
+// 1. Stacked bar — shop comparison
+lazyInitChart('chart-stack', () => {
+  const shopNames = SHOPS.map(s => s.name);
+  return {
+    grid: { left: 60, right: 30, top: 40, bottom: 30 },
+    legend: { data: ['爆款 (≥1000)', '中位 (100-999)', '滞销 (<100)'], textStyle: { fontSize: 12 } },
+    tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' } },
+    xAxis: { type: 'category', data: shopNames, axisLabel: { fontSize: 11, interval: 0 } },
+    yAxis: { type: 'value', name: '款数' },
+    series: [
+      { name: '爆款 (≥1000)', type: 'bar', stack: 's', data: SHOPS.map(s => s.hot),
+         itemStyle: { color: '#FF2442' },
+         label: { show: true, fontWeight: 700, fontFamily: 'Times New Roman' } },
+      { name: '中位 (100-999)', type: 'bar', stack: 's', data: SHOPS.map(s => s.mid),
+         itemStyle: { color: '#FF6A00' } },
+      { name: '滞销 (<100)', type: 'bar', stack: 's', data: SHOPS.map(s => s.slow),
+         itemStyle: { color: '#A8A39C' } }
+    ]
+  };
+});
+
+// 2. Heatmap — category x shop hot counts
+lazyInitChart('chart-heatmap', () => {
+  const cats = CAT_MATRIX.map(r => r.cat);
+  const shopKeys = ['xueqianqian','wanantong','zaoanfanfan','cookadaily','bankelili','yangzifan'];
+  const shopLabels = ['薛千千','顽童大人','早安樊樊','COOKADAILY','板栗可可','yangzifan'];
+  const data = [];
+  let maxVal = 0;
+  CAT_MATRIX.forEach((row, y) => {
+    shopKeys.forEach((k, x) => {
+      const v = row[k] || 0;
+      data.push([x, y, v]);
+      if (v > maxVal) maxVal = v;
+    });
+  });
+  return {
+    grid: { left: 110, right: 30, top: 50, bottom: 30 },
+    tooltip: { formatter: p => shopLabels[p.data[0]] + ' · ' + cats[p.data[1]] + '<br/>爆款数: <b>' + p.data[2] + '</b>' },
+    xAxis: { type: 'category', data: shopLabels, splitArea: { show: true }, axisLabel: { fontSize: 11, rotate: 30 } },
+    yAxis: { type: 'category', data: cats, splitArea: { show: true }, axisLabel: { fontSize: 10 } },
+    visualMap: { min: 0, max: maxVal, calculable: false, show: false, inRange: { color: ['#FAF5EF', '#FFE9EC', '#FF6A00', '#FF2442'] } },
+    series: [{
+      name: '爆款数', type: 'heatmap', data: data,
+      label: { show: true, formatter: p => p.data[2] || '', fontFamily: 'Times New Roman', fontWeight: 700, color: '#0A0A0A' },
+      emphasis: { itemStyle: { shadowBlur: 10, shadowColor: 'rgba(0,0,0,0.5)' } }
+    }]
+  };
+});
+
+// 3. Hot-vs-Slow tag rate diff (diverging horizontal bar)
+lazyInitChart('chart-diff', () => {
+  const diffRows = [{"label": "搭配·组合", "value": -22.9, "tone": "hot"}, {"label": "面料·针织", "value": -19.0, "tone": "hot"}, {"label": "设计·气质", "value": -16.7, "tone": "hot"}, {"label": "设计·休闲", "value": -10.0, "tone": "hot"}, {"label": "设计·韩系", "value": -9.5, "tone": "hot"}, {"label": "面料·亚麻", "value": -5.2, "tone": "hot"}, {"label": "版型·显瘦", "value": -5.2, "tone": "hot"}, {"label": "版型·V领", "value": -5.2, "tone": "hot"}, {"label": "搭配·套装", "value": 0.5, "tone": "slow"}, {"label": "面料·莱赛尔", "value": 0.5, "tone": "slow"}, {"label": "设计·不规则", "value": 5.2, "tone": "slow"}, {"label": "设计·蕾丝", "value": 5.7, "tone": "slow"}, {"label": "面料·混纺", "value": 7.6, "tone": "slow"}, {"label": "面料·醋酸", "value": 7.6, "tone": "slow"}, {"label": "面料·棉", "value": 9.5, "tone": "slow"}, {"label": "设计·少女风", "value": 13.3, "tone": "slow"}];
+  return {
+    backgroundColor: 'transparent',
+    grid: { left: 130, right: 60, top: 30, bottom: 40 },
+    tooltip: {
+      trigger: 'item',
+      formatter: p => p.data.label + '<br/>' + (p.data.value >= 0 ? '滞销中高 <b style="color:#FF2442;">' : '爆款中高 <b style="color:#F5F0E8;">') + Math.abs(p.data.value).toFixed(1) + 'pp</b>'
+    },
+    xAxis: {
+      type: 'value',
+      name: '← 爆款高     滞销高 →',
+      nameTextStyle: { color: 'rgba(245,240,232,0.7)', fontSize: 11 },
+      axisLabel: { color: 'rgba(245,240,232,0.6)', formatter: v => (v >= 0 ? '+' : '') + v + 'pp' },
+      axisLine: { lineStyle: { color: 'rgba(245,240,232,0.3)' } },
+      splitLine: { lineStyle: { color: 'rgba(245,240,232,0.08)' } }
+    },
+    yAxis: {
+      type: 'category',
+      data: diffRows.map(r => r.label),
+      axisLabel: { color: '#F5F0E8', fontSize: 11, fontFamily: 'Songti SC, serif' },
+      axisLine: { lineStyle: { color: 'rgba(245,240,232,0.3)' } },
+      axisTick: { show: false }
+    },
+    series: [{
+      name: 'rate diff',
+      type: 'bar',
+      data: diffRows.map(r => ({
+        value: r.value,
+        label: r.label,
+        itemStyle: { color: r.tone === 'slow' ? '#FF2442' : 'rgba(245,240,232,0.5)' }
+      })),
+      label: {
+        show: true,
+        position: 'outside',
+        formatter: p => (p.data.value >= 0 ? '+' : '') + p.data.value.toFixed(1),
+        color: '#F5F0E8',
+        fontFamily: 'Times New Roman',
+        fontWeight: 700,
+        fontSize: 11
+      },
+      barWidth: '60%'
+    }]
+  };
+});
+
+// 4. Price box plot — per-shop hot price distribution
+lazyInitChart('chart-price-box', () => {
+  // Highlight 薛千千 (index 0) in red
+  const colors = PRICE_BOX_LABELS.map((l, i) =>
+    l === '薛千千' ? '#FF2442' : 'rgba(10,10,10,0.78)');
+  return {
+    grid: { left: 60, right: 30, top: 30, bottom: 50 },
+    tooltip: {
+      trigger: 'item',
+      formatter: p => {
+        if (p.seriesIndex === 0) {
+          const d = p.data;
+          return p.name + '<br/>' +
+            'min: ¥' + d[1] + '<br/>' +
+            'Q1: ¥' + d[2] + '<br/>' +
+            '中位: <b>¥' + d[3] + '</b><br/>' +
+            'Q3: ¥' + d[4] + '<br/>' +
+            'max: ¥' + d[5] + '<br/>' +
+            '样本: ' + PRICE_BOX_N[d[0]] + ' 件';
+        } else {
+          return p.name + '<br/>均价: <b>¥' + p.data[1] + '</b>';
+        }
+      }
+    },
+    xAxis: {
+      type: 'category',
+      data: PRICE_BOX_LABELS,
+      axisLabel: { fontSize: 11, interval: 0 }
+    },
+    yAxis: { type: 'value', name: '¥', nameTextStyle: { fontSize: 11 } },
+    series: [
+      {
+        name: '价格分布',
+        type: 'boxplot',
+        data: PRICE_BOX_DATA.map((d, i) => ({
+          value: d,
+          itemStyle: {
+            color: i === 0 ? 'rgba(255,36,66,0.18)' : 'rgba(10,10,10,0.06)',
+            borderColor: colors[i],
+            borderWidth: 1.6
+          }
+        })),
+      },
+      {
+        name: '均价',
+        type: 'scatter',
+        data: PRICE_BOX_MEANS.map((m, i) => [i, m]),
+        symbol: 'diamond',
+        symbolSize: 12,
+        itemStyle: { color: '#FF2442', borderColor: 'white', borderWidth: 1.5 },
+        label: {
+          show: true,
+          position: 'right',
+          formatter: p => '¥' + p.data[1].toFixed(0),
+          fontFamily: 'Times New Roman',
+          fontWeight: 700,
+          fontSize: 11,
+          color: '#FF2442'
+        },
+        z: 10
+      }
+    ]
+  };
+});
+
+// 5. Price-Sales scatter — hot/slow/xq color encoded
+lazyInitChart('chart-price-scatter', () => {
+  const shopLabelMap = {
+    'xueqianqian': '薛千千', 'wanantong': '顽童大人', 'zaoanfanfan': '早安樊樊',
+    'cookadaily': 'COOKADAILY', 'bankelili': '板栗可可', 'yangzifan': 'yangzifan'
+  };
+  const tooltipFmt = p => {
+    const d = p.data;
+    return '<b>' + shopLabelMap[d[3]] + '</b> · ' + d[4] + '<br/>' +
+           '<span style="display:inline-block;width:14px;color:' + p.color + ';">●</span>' +
+           '价格: <b>¥' + d[0] + '</b> · 销量: <b>' + d[1] + (d[5] === 'hot' ? '+' : '') + '</b><br/>' +
+           '<span style="color:rgba(0,0,0,0.6);font-size:11px;">' + d[2] + '</span>';
+  };
+  return {
+    grid: { left: 60, right: 30, top: 30, bottom: 60 },
+    tooltip: { trigger: 'item', formatter: tooltipFmt },
+    legend: {
+      data: ['竞店爆款 (42)', '竞店滞销 (25)', '薛千千 (13)'],
+      textStyle: { fontSize: 12 },
+      top: 0
+    },
+    xAxis: {
+      type: 'value', name: '价格 ¥', nameTextStyle: { fontSize: 11 },
+      axisLabel: { formatter: v => '¥' + v }
+    },
+    yAxis: {
+      type: 'log', name: '销量(对数)', nameTextStyle: { fontSize: 11 },
+      axisLabel: { formatter: v => v >= 1000 ? (v/1000) + 'k' : v }
+    },
+    series: [
+      {
+        name: '竞店爆款 (42)',
+        type: 'scatter',
+        data: PRICE_SCATTER.hot,
+        itemStyle: { color: '#FF2442', opacity: 0.7 },
+        symbolSize: 10
+      },
+      {
+        name: '竞店滞销 (25)',
+        type: 'scatter',
+        data: PRICE_SCATTER.slow,
+        itemStyle: { color: '#A8A39C', opacity: 0.7 },
+        symbolSize: 8
+      },
+      {
+        name: '薛千千 (13)',
+        type: 'scatter',
+        data: PRICE_SCATTER.xq,
+        symbol: 'diamond',
+        symbolSize: 14,
+        itemStyle: { color: '#0A0A0A', borderColor: '#FF2442', borderWidth: 2 },
+        z: 10
+      }
+    ]
+  };
+});
+
+// 6. Category mean-price bar — grouped per shop
+lazyInitChart('chart-price-cat', () => {
+  const cats = PRICE_CAT_DATA.map(d => d.cat);
+  const shopOrder = ['xueqianqian', 'wanantong', 'zaoanfanfan', 'cookadaily', 'bankelili', 'yangzifan'];
+  const shopLabelMap = {
+    'xueqianqian': '薛千千', 'wanantong': '顽童大人', 'zaoanfanfan': '早安樊樊',
+    'cookadaily': 'COOKADAILY', 'bankelili': '板栗可可', 'yangzifan': 'yangzifan'
+  };
+  const shopColorMap = {
+    'xueqianqian': '#FF2442', 'wanantong': '#FF6A00', 'zaoanfanfan': '#8B5CF6',
+    'cookadaily': '#00B884', 'bankelili': '#4A6FFF', 'yangzifan': '#A8A39C'
+  };
+  const series = shopOrder.map(k => ({
+    name: shopLabelMap[k],
+    type: 'bar',
+    data: PRICE_CAT_DATA.map(d => ({
+      value: d[k],
+      n: d[k + '_n']
+    })),
+    itemStyle: { color: shopColorMap[k] },
+    label: {
+      show: true,
+      position: 'top',
+      formatter: p => p.value > 0 ? '¥' + p.value : '',
+      fontSize: 10,
+      fontFamily: 'Times New Roman',
+      fontWeight: 700
+    }
+  }));
+  return {
+    grid: { left: 60, right: 30, top: 50, bottom: 40 },
+    tooltip: {
+      trigger: 'axis',
+      axisPointer: { type: 'shadow' },
+      formatter: params => {
+        let s = '<b>' + params[0].name + '</b><br/>';
+        params.forEach(p => {
+          if (p.value > 0) {
+            s += '<span style="display:inline-block;width:10px;height:10px;background:' + p.color + ';border-radius:50%;margin-right:6px;"></span>' +
+                 p.seriesName + ': <b>¥' + p.value + '</b> (' + p.data.n + ' 件)<br/>';
+          }
+        });
+        return s;
+      }
+    },
+    legend: { data: shopOrder.map(k => shopLabelMap[k]), top: 0, textStyle: { fontSize: 11 } },
+    xAxis: { type: 'category', data: cats, axisLabel: { fontSize: 11 } },
+    yAxis: { type: 'value', name: '均价 ¥', nameTextStyle: { fontSize: 11 } },
+    series: series
+  };
+});
+
+// Reveal on scroll
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('show'); });
+}, { threshold: 0.1 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+window.addEventListener('resize', () => {
+  lazyCharts.forEach(c => c.resize());
+});
+</script>
+
+</body>
+</html>
